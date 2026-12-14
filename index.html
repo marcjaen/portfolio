@@ -85,16 +85,23 @@
 }
 html{scroll-behavior:smooth}
 body{
+  position:relative;
+  isolation:isolate;
   background-color:var(--fondo);
-  background-image:url("fondo-azul-noche.png");
-  background-position:center center;
-  background-size:cover;
-  background-repeat:no-repeat;
-  background-attachment:fixed;
   color:var(--tinta);
   font-family:var(--courier);
   min-height:100vh;
   overflow-x:hidden;
+}
+/* Imagen de fondo al 40%: conserva el azul noche sin competir con el texto */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:url("fondo-azul-noche.png") center center / cover no-repeat;
+  opacity:0.4;
+  pointer-events:none;
 }
 
 .sr-only{
@@ -107,7 +114,7 @@ nav{
   position:fixed;top:0;left:0;right:0;
   padding:1rem 3rem;
   display:flex;justify-content:flex-end;align-items:center;
-  background:var(--fondo-nav);
+  background:rgba(18,19,46,0.70);
   border-bottom:1px solid var(--linea);
   z-index:100;
 }
@@ -134,49 +141,67 @@ nav{
   padding:6.5rem 2.5rem 4rem;
 }
 
-/* ---------- cabecera ---------- */
+/* ---------- cabecera: dos columnas alineadas ---------- */
 .sobre-grid{
   display:grid;
-  grid-template-columns:190px 1fr;
+  grid-template-columns:190px minmax(0,1fr);
   grid-template-areas:
-    ". header"
+    "logo identidad"
     "foto texto";
   column-gap:2.5rem;
-  row-gap:2.25rem;
+  row-gap:1.65rem;
   align-items:start;
   margin-bottom:3rem;
   scroll-margin-top:5rem;
 }
 
-.marc-header{
-  grid-area:header;
+/* El logo y la foto comparten eje; la identidad y la biografía, el suyo */
+.marc-logo-wrap{
+  grid-area:logo;
   display:flex;
-  align-items:center;
   justify-content:center;
-  gap:1.1rem;
-  padding-bottom:0.75rem;
+  align-items:flex-start;
+  width:100%;
 }
-/* nombre y logo más pequeños (antes clamp(2.5rem,5.5vw,3.7rem)) */
+.marc-identidad{
+  grid-area:identidad;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:0.65rem;
+  min-width:0;
+}
 .marc-logo{
-  height:5.5rem;
+  height:4.15rem;
   width:auto;
+  max-width:100%;
   display:block;
 }
 .marc-nombre{
   font-family:var(--courier);
   font-weight:700;
-  font-size:clamp(2rem,4.5vw,2.8rem);
+  font-size:clamp(1.9rem,3.4vw,2.3rem);
   line-height:1;
   color:var(--tinta);
+  white-space:nowrap;
 }
-.marc-titulo{display:flex;flex-direction:column}
+.marc-datos{
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  column-gap:1rem;
+  row-gap:0.45rem;
+}
 .marc-subtitulo{
   font-family:var(--inter);
   font-size:0.8rem;
   letter-spacing:0.22em;
   text-transform:uppercase;
   color:var(--acento2);
-  margin-top:0.45rem;
+  margin-top:0;
+  white-space:nowrap;
 }
 .marc-mail{
   font-family:var(--inter);
@@ -184,7 +209,8 @@ nav{
   letter-spacing:0.03em;
   color:var(--gris);
   text-decoration:none;
-  margin-top:0.4rem;
+  margin-top:0;
+  white-space:nowrap;
   transition:color 0.2s;
 }
 .marc-mail:hover{color:var(--acento)}
@@ -192,7 +218,7 @@ nav{
 .sobre-foto{
   grid-area:foto;
   aspect-ratio:4/5;
-  background:var(--fondo-alt);
+  background:rgba(42,45,87,0.70);
   border:1px solid var(--linea);
   display:flex;
   align-items:center;
@@ -211,7 +237,7 @@ nav{
   padding:0.75rem;
 }
 
-.sobre-texto{grid-area:texto;min-width:0;padding-top:0.2rem}
+.sobre-texto{grid-area:texto;min-width:0;padding-top:0.05rem}
 .sobre-bio{
   font-family:var(--courier);
   font-size:1rem;
@@ -246,13 +272,14 @@ input[type=range].slider::-moz-range-thumb{
 }
 
 .cita{
-  margin-top:2.2rem;
-  padding-left:1.25rem;
-  border-left:2px solid rgba(239,170,144,0.35);
+  margin-top:1.8rem;
+  padding:1.35rem 0 0;
+  border-left:none;
+  border-top:1px solid var(--linea);
 }
 .cita blockquote{
   font-family:var(--courier);
-  font-style:italic;
+  font-style:normal;
   font-size:0.95rem;
   line-height:1.75;
   color:var(--sub);
@@ -271,16 +298,15 @@ input[type=range].slider::-moz-range-thumb{
   display:flex;
   align-items:center;
   gap:1.1rem;
-  margin-top:2rem;
-  padding:0.9rem 1.1rem;
-  background:var(--fondo-alt);
-  border:1px solid var(--linea);
-  border-left:2px solid rgba(239,170,144,0.35);
+  margin-top:0;
+  padding:0;
+  background:transparent;
+  border:none;
   text-decoration:none;
   color:inherit;
-  transition:border-color 0.2s;
+  transition:color 0.2s;
 }
-.destacado:hover{border-color:rgba(239,170,144,0.35)}
+.destacado:hover{background:transparent}
 .destacado:hover .destacado-tit{color:var(--acento)}
 .destacado img{width:72px;height:72px;object-fit:cover;flex-shrink:0}
 .destacado-etiqueta{
@@ -305,7 +331,7 @@ input[type=range].slider::-moz-range-thumb{
   margin:0 0 4.5rem;
 }
 .destacados .destacado{margin-top:0}
-.destacados .cita{margin-top:2rem}
+.destacados .cita{margin-top:1.8rem}
 
 /* ---------- secciones ---------- */
 .obras-sec,
@@ -344,7 +370,7 @@ input[type=range].slider::-moz-range-thumb{
 }
 .cat-card{
   border:1px solid var(--linea);
-  background:var(--fondo-alt);
+  background:rgba(42,45,87,0.70);
   align-self:start;
 }
 .cat-ancha{grid-column:1 / -1}
@@ -519,7 +545,7 @@ a.tray-fila:hover .obra-tit{color:var(--acento)}
   grid-template-columns:repeat(2,1fr);
   gap:1.1rem;
 }
-.galeria figure{background:var(--fondo-alt);border:1px solid var(--linea)}
+.galeria figure{background:rgba(42,45,87,0.70);border:1px solid var(--linea)}
 .galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .galeria figcaption{
   font-family:var(--inter);
@@ -543,7 +569,7 @@ a.tray-fila:hover .obra-tit{color:var(--acento)}
   width:100%;
   align-self:start;
   aspect-ratio:16/9;
-  background:var(--fondo-alt);
+  background:rgba(42,45,87,0.70);
   border:1px solid var(--linea);
 }
 .video-wrap iframe{width:100%;height:100%;border:0;display:block}
@@ -551,7 +577,7 @@ a.tray-fila:hover .obra-tit{color:var(--acento)}
   list-style:none;
   display:flex;
   flex-direction:column;
-  background:var(--fondo-alt);
+  background:rgba(42,45,87,0.70);
   border:1px solid var(--linea);
 }
 .video-lista li{flex:1;border-top:1px solid var(--linea)}
@@ -650,16 +676,30 @@ footer{
   .contenido{padding:6rem 1.5rem 3rem}
   .sobre-grid{
     grid-template-columns:1fr;
-    grid-template-areas:"header" "foto" "texto";
-    row-gap:1.75rem;
+    grid-template-areas:"logo" "identidad" "foto" "texto";
+    row-gap:1.25rem;
     justify-items:center;
     text-align:center;
   }
-  .marc-header{padding-bottom:0.25rem}
-  .marc-logo{height:4.2rem}
+  .marc-logo-wrap{justify-content:center}
+  .marc-identidad{
+    align-items:center;
+    justify-content:center;
+    gap:0.65rem;
+    text-align:center;
+  }
+  .marc-logo{height:3.7rem}
+  .marc-nombre{font-size:clamp(1.7rem,7vw,2.15rem)}
+  .marc-datos{
+    justify-content:center;
+    gap:0.35rem 0.75rem;
+  }
+  .marc-subtitulo{font-size:0.72rem}
+  .marc-mail{font-size:0.68rem}
   .tray-cab{flex-direction:column;gap:0.15rem}
   .sobre-foto{width:150px}
   .sobre-texto{text-align:left;width:100%}
+  .marc-datos{max-width:100%}
   .destacado img{width:56px;height:56px}
   .cat-grid{grid-template-columns:1fr}
   .prensa-video{grid-template-columns:minmax(0,1fr)}
@@ -707,12 +747,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 <main class="contenido">
 
   <div class="sobre-grid" id="sobre-mi">
-    <div class="marc-header">
+    <div class="marc-logo-wrap">
       <img src="logomarcblanco.png" alt="Logo Marc Jaén" class="marc-logo">
+    </div>
 
-      <div class="marc-titulo">
-        <h1 class="marc-nombre">Marc Jaén</h1>
-        <p class="marc-subtitulo">Periodista cultural</p>
+    <div class="marc-identidad">
+      <h1 class="marc-nombre">Marc Jaén</h1>
+      <p class="marc-subtitulo">Periodista cultural</p>
+      <div class="marc-datos">
         <a href="mailto:marcjaen@marcjaen.es" class="marc-mail">marcjaen@marcjaen.es</a>
         <a href="cv-marc-jaen.pdf" target="_blank" rel="noopener noreferrer" class="marc-mail">Descargar CV ↓</a>
       </div>
@@ -731,8 +773,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
   </div>
 
-  <!-- DESTACADO + CITA: centrados bajo la foto y la bio -->
+  <!-- DESTACADO + CITA: piezas editoriales destacadas -->
   <div class="destacados">
+    <div class="sec-label">Destacado</div>
 
       <!-- PIEZA DESTACADA -->
       <a class="destacado" href="https://35milimetros.es/leffest-2026-reportaje-y-criticas/" target="_blank" rel="noopener noreferrer">
