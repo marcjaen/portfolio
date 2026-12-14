@@ -250,7 +250,7 @@ nav{
   padding:0.75rem;
 }
 
-.sobre-texto{grid-area:texto;min-width:0;padding-top:0.05rem}
+.sobre-texto{grid-area:texto;min-width:0;padding-top:0.05rem;display:flex;align-items:center}
 .sobre-bio{
   font-family:var(--courier);
   font-size:1rem;
@@ -295,8 +295,9 @@ input[type=range].slider::-moz-range-thumb{
   font-family:var(--courier);
   font-style:normal;
   font-size:0.95rem;
-  line-height:1.75;
-  color:var(--sub);
+  font-weight:700;
+  line-height:1.55;
+  color:var(--tinta);
 }
 .cita figcaption{
   font-family:var(--inter);
@@ -345,7 +346,7 @@ input[type=range].slider::-moz-range-thumb{
   margin:0 0 4.5rem;
 }
 .destacados .destacado{margin-top:0}
-.destacados .cita{margin-top:1.8rem}
+.destacados .cita{margin-top:0.85rem;padding-top:0.9rem}
 
 /* ---------- secciones ---------- */
 .obras-sec,
@@ -723,7 +724,7 @@ footer{
     min-height:0;
     justify-self:center;
   }
-  .sobre-texto{text-align:left;width:100%}
+  .sobre-texto{text-align:left;width:100%;display:flex;align-items:center}
   .destacado img{width:56px;height:56px}
   .cat-grid{grid-template-columns:1fr}
   .prensa-video{grid-template-columns:minmax(0,1fr)}
