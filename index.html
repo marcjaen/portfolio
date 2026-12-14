@@ -885,23 +885,23 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     <div class="sec-label">Coberturas</div>
     <div class="sec-hint">Ruedas de prensa en vídeo y fotografías propias de festivales.</div>
 
-    <!-- RUEDAS DE PRENSA: Tribeca Festival Lisboa (lista de YouTube) -->
+    <!-- RUEDAS DE PRENSA: Tribeca Festival Lisboa (vídeos de YouTube) -->
     <div class="prensa-video">
       <div class="video-wrap">
         <iframe
           id="videoPrensa"
-          src="https://www.youtube-nocookie.com/embed/videoseries?list=PLJZPGhAJkcfI&index=0"
+          src="https://www.youtube-nocookie.com/embed/XYedeaKylUU"
           title="Preguntas de Marc Jaén en el Tribeca Festival Lisboa"
           loading="lazy"
           allow="autoplay; encrypted-media; picture-in-picture"
           allowfullscreen></iframe>
       </div>
       <ul class="video-lista" id="videoLista">
-        <li><button type="button" data-i="0" aria-current="true"><span class="vl-quien">Alec Baldwin</span><span class="vl-ctx">Torrente 5 y su atracción por Santiago Segura</span><span class="vl-dur">2:03</span></button></li>
-        <li><button type="button" data-i="1"><span class="vl-quien">Zosia Mamet</span><span class="vl-ctx">Su pódcast de obsesiones y los caballos</span><span class="vl-dur">1:35</span></button></li>
-        <li><button type="button" data-i="2"><span class="vl-quien">Bob Odenkirk</span><span class="vl-ctx">El micro en el baño de The Jinx</span><span class="vl-dur">1:15</span></button></li>
-        <li><button type="button" data-i="3"><span class="vl-quien">Zach Woods</span><span class="vl-ctx">In the Know y los títeres de stop motion</span><span class="vl-dur">1:13</span></button></li>
-        <li><button type="button" data-i="4"><span class="vl-quien">W. Kamau Bell</span><span class="vl-ctx">Embajador de Fishbone y experto en Bruce Lee</span><span class="vl-dur">2:05</span></button></li>
+        <li><button type="button" data-video="XYedeaKylUU" aria-current="true"><span class="vl-quien">Alec Baldwin</span><span class="vl-ctx">Torrente 5 y su atracción por Santiago Segura</span><span class="vl-dur">2:03</span></button></li>
+        <li><button type="button" data-video="FEHKO5tzJrY"><span class="vl-quien">Zosia Mamet</span><span class="vl-ctx">Su pódcast de obsesiones y los caballos</span><span class="vl-dur">1:35</span></button></li>
+        <li><button type="button" data-video="vpL8QcOaaw4"><span class="vl-quien">Bob Odenkirk</span><span class="vl-ctx">El micro en el baño de The Jinx</span><span class="vl-dur">1:15</span></button></li>
+        <li><button type="button" data-video="VlYRsu4EE8U"><span class="vl-quien">Zach Woods</span><span class="vl-ctx">In the Know y los títeres de stop motion</span><span class="vl-dur">1:13</span></button></li>
+        <li><button type="button" data-video="iFpXhlnwXh4"><span class="vl-quien">W. Kamau Bell</span><span class="vl-ctx">Embajador de Fishbone y experto en Bruce Lee</span><span class="vl-dur">2:05</span></button></li>
       </ul>
     </div>
     <p class="video-nota">
@@ -997,18 +997,18 @@ function toggleCat(header){
   }
 }
 
-// ruedas de prensa: cambiar de vídeo dentro de la lista de YouTube
+// ruedas de prensa: cada botón carga su propio vídeo de YouTube
 (function(){
   const marco = document.getElementById('videoPrensa');
   const lista = document.getElementById('videoLista');
   if(!marco || !lista) return;
-  const base = 'https://www.youtube-nocookie.com/embed/videoseries?list=PLJZPGhAJkcfI';
+  const base = 'https://www.youtube-nocookie.com/embed/';
   lista.addEventListener('click', e => {
-    const btn = e.target.closest('button[data-i]');
+    const btn = e.target.closest('button[data-video]');
     if(!btn) return;
     lista.querySelectorAll('button').forEach(b => b.removeAttribute('aria-current'));
     btn.setAttribute('aria-current', 'true');
-    marco.src = base + '&index=' + btn.dataset.i + '&autoplay=1';
+    marco.src = base + btn.dataset.video + '?autoplay=1';
   });
 })();
 </script>
