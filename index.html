@@ -1213,6 +1213,27 @@ footer{
     border: none !important;
     box-shadow: none !important;
 }
+  @media (max-width: 768px) {
+    .marc-identidad,
+    .sobre-texto {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+        justify-self: stretch;
+        grid-column: 1 / -1;
+    }
+
+    .marc-identidad {
+        flex-wrap: wrap;
+    }
+
+    .sobre-texto {
+        overflow-wrap: break-word;
+    }
+}
 </style>
 
 </style>
