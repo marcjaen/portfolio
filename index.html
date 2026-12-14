@@ -877,11 +877,10 @@ footer {
 .galeria figure.pend img { filter: grayscale(1) brightness(.45) blur(6px); transform: scale(1.08); transition: none; }
 .lb:not([hidden]) { animation: lbin .3s ease; }
 @keyframes lbin { from { opacity: 0; } }
-.galeria { display: flex; flex-wrap: wrap; gap: .5rem; }
-.galeria::after { content: ''; flex-grow: 999; }
-.galeria figure { flex: var(--ar,1.5) 1 calc(var(--ar,1.5) * 270px); min-width: 0; }
+.galeria { display: flex; flex-direction: column; gap: .5rem; }
+.fila { display: flex; gap: .5rem; }
+.fila figure { flex: var(--ar,1.5) 1 0; min-width: 0; }
 .galeria figure:nth-child(n) img { height: auto; aspect-ratio: auto; object-fit: contain; }
-@media (max-width: 768px) { .galeria figure { flex-basis: calc(var(--ar,1.5) * 150px); } }
 .lb { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; background: rgba(9,11,24,.95); }
 .lb[hidden] { display: none; }
 .lb figure { max-width: min(90vw,1300px); margin: 0; text-align: center; }
@@ -1319,7 +1318,21 @@ function toggleCat(header) {
   const lb = document.getElementById('lb'), lbi = lb.querySelector('img'), lbc = lb.querySelector('figcaption');
   let cur = 0, op = null;
   const vis = () => figs.filter(f => f.offsetParent);
-  figs.forEach(f => { const im = f.querySelector('img'), set = () => { if (im.naturalWidth) f.style.setProperty('--ar', (im.naturalWidth / im.naturalHeight).toFixed(4)); }; im.complete ? set() : im.addEventListener('load', set); });
+  function layout() {
+    const v = figs.filter(f => f.style.display !== 'none'); if (!v.length) return;
+    const W = gal.clientWidth, ar = v.map(f => parseFloat(f.style.getPropertyValue('--ar')) || 1.5), A = ar.reduce((p, q) => p + q, 0);
+    const N = v.length, n = Math.max(1, Math.min(N, Math.round(A * (W < 600 ? 170 : 380) / W))), T = A / n, INF = 1e9;
+    const cost = Array.from({ length: n + 1 }, () => Array(N + 1).fill(INF)), cut = Array.from({ length: n + 1 }, () => Array(N + 1).fill(0));
+    cost[0][0] = 0;
+    for (let r = 1; r <= n; r++) for (let j = r; j <= N; j++) { let t = 0; for (let i = j; i >= r; i--) { t += ar[i - 1]; const c = cost[r - 1][i - 1] + (t - T) ** 2; if (c < cost[r][j]) { cost[r][j] = c; cut[r][j] = i - 1; } } }
+    const rows = []; let j = N; for (let r = n; r >= 1; r--) { const i = cut[r][j]; rows.unshift(v.slice(i, j)); j = i; }
+    const old = [...gal.querySelectorAll('.fila')];
+    rows.forEach(r => { const d = document.createElement('div'); d.className = 'fila'; r.forEach(f => d.appendChild(f)); gal.appendChild(d); });
+    old.forEach(x => x.remove());
+  }
+  let lt; const relayout = () => { clearTimeout(lt); lt = setTimeout(layout, 120); };
+  figs.forEach(f => { const im = f.querySelector('img'), set = () => { if (im.naturalWidth) { f.style.setProperty('--ar', (im.naturalWidth / im.naturalHeight).toFixed(4)); relayout(); } }; im.complete ? set() : im.addEventListener('load', set); });
+  layout(); addEventListener('resize', relayout);
   function show(n) { const v = vis(); cur = (n + v.length) % v.length; const im = v[cur].querySelector('img'); lbi.src = im.currentSrc || im.src; lbi.alt = im.alt; lbc.innerHTML = v[cur].querySelector('figcaption').innerHTML; }
   function open(f) { op = document.activeElement; show(vis().indexOf(f)); lb.hidden = false; document.documentElement.style.overflow = 'hidden'; lb.querySelector('.x').focus(); }
   function close() { lb.hidden = true; document.documentElement.style.overflow = ''; if (op) op.focus(); }
