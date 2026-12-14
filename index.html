@@ -1146,229 +1146,108 @@ footer{
   .marc-mail{font-size:.56rem}
   .destacado img{width:70px;height:70px}
 }
-/* AJUSTES FINALES */
+/* ==========================================
+   CORRECCIONES DEFINITIVAS DE MAQUETACIÓN
+   ========================================== */
 
-/* 1. Identidad: eliminar fondos, bordes y márgenes decorativos */
-.marc-identidad {
-    padding: 0;
-    border: none;
-    background: transparent;
+/* CITA DE EL PAÍS: alineación a la izquierda */
+.destacados {
+  width: 100%;
+  text-align: left !important;
 }
 
-.marc-logo-wrap {
-    padding: 0;
-    border: none;
-    background: transparent;
-    box-shadow: none;
-}
-
-/* 2. Biografía: eliminar la etiqueta PERFIL */
-.sobre-texto::before {
-    content: none;
-    display: none;
-}
-
-/* 3. Biografía: eliminar la línea naranja lateral */
-.sobre-texto {
-    border-left: none;
-}
-
-/* 4. Cita: eliminar la línea naranja lateral */
 .destacados .cita {
-    border-left: none;
-    padding-left: 0;
-}
-
-/* 5. Cronenberg: titular en una sola línea */
-.destacado-tit {
-    white-space: nowrap;
-    font-size: clamp(0.85rem, 1.5vw, 1.15rem);
-}
-
-/* Adaptación para móviles */
-@media (max-width: 768px) {
-    .destacado-tit {
-        white-space: normal;
-        font-size: 1.05rem;
-    }
-}
-  .marc-identidad {
-    border-top: none !important;
-    border-bottom: none !important;
-}
-
-.sobre-texto {
-    border-top: none !important;
-    border-bottom: none !important;
-    border-left: none !important;
-}
-  .marc-identidad {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-
-.marc-logo-wrap {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-  @media (max-width: 768px) {
-    .marc-identidad,
-    .sobre-texto {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        box-sizing: border-box !important;
-        justify-self: stretch;
-        grid-column: 1 / -1;
-    }
-
-    .marc-identidad {
-        flex-wrap: wrap;
-    }
-
-    .sobre-texto {
-        overflow-wrap: break-word;
-    }
-}
-  @media (max-width: 768px) {
-    section:has(.sobre-texto) img {
-        display: block;
-        max-width: 100%;
-        height: auto;
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
-
-    section:has(.sobre-texto) input[type="range"] {
-        display: block;
-        width: min(100%, 320px);
-        margin: 1rem auto !important;
-    }
-}
-  /* ---------- AJUSTES FINALES ---------- */
-
-/* Identidad: eliminar marcos, bordes y fondos */
-.marc-identidad {
-  border: none;
-  background: transparent;
-  padding: 0;
-}
-
-.marc-logo-wrap {
-  border: none;
-  background: transparent;
-  box-shadow: none;
-  padding: 0;
-}
-
-/* Biografía: eliminar la palabra PERFIL y la raya naranja */
-.sobre-texto {
-  border-left: none;
-}
-
-.sobre-texto::before {
-  content: none;
-}
-
-/* Destacado: título de Cronenberg en una sola línea */
-.destacado-tit {
+  display: block;
+  width: 100%;
   max-width: none;
-  font-size: clamp(.9rem, 1.5vw, 1.1rem);
-  white-space: nowrap;
+  margin: 0.15rem 0 0;
+  padding: 0.9rem 0 0.1rem !important;
+  border: none;
+  border-top: 1px solid var(--linea);
+  text-align: left !important;
 }
 
-/* Cita: eliminar la raya naranja lateral */
-.destacados .cita {
-  border-left: none;
-  padding-left: 0;
+.destacados .cita blockquote,
+.destacados .cita figcaption {
+  display: block;
+  width: 100%;
+  text-align: left !important;
+  margin-left: 0;
+  margin-right: 0;
 }
 
-/* En pantallas estrechas, permitir que el título se adapte */
-@media (max-width: 979px) {
-  .destacado-tit {
-    white-space: normal;
-  }
-}
-    @media (max-width: 768px) {
-    section:has(.sobre-texto) img {
-        display: block;
-        max-width: 100%;
-        height: auto;
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
-
-    section:has(.sobre-texto) input[type="range"] {
-        display: block;
-        width: min(100%, 320px);
-        margin: 1rem auto !important;
-    }
-}
-  /* ======================================
-   CORRECCIONES DE NAVEGACIÓN Y MÓVIL
-   ====================================== */
-
-/* 1. Eliminar los puntos de las etiquetas del menú superior */
-.nav-links {
-  list-style: none !important;
+/* FOTOGRAFÍA DE PERFIL */
+.sobre-foto {
   padding: 0 !important;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.sobre-foto img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
   margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
 }
 
-.nav-links li {
-  list-style: none !important;
-  padding: 0;
+/* GALERÍA: fotografías a sangre, sin márgenes interiores */
+.galeria figure {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.galeria figure img {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+}
+
+/* FOTO DEL ARTÍCULO DESTACADO */
+.destacado img {
+  display: block;
+  width: 100px !important;
+  height: 100px !important;
+  max-width: none;
+  flex-shrink: 0;
   margin: 0;
+  padding: 0;
+  object-fit: cover !important;
 }
 
-.nav-links li::marker {
-  content: "";
-}
-
-/* 2. Centrar correctamente foto y slider en móvil */
+/* AJUSTES PARA MÓVILES */
 @media (max-width: 768px) {
 
-  .sobre-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) !important;
-    justify-items: center !important;
-  }
-
-  /* Fotografía */
   .sobre-foto {
-    grid-column: 1;
-    justify-self: center !important;
     width: 150px !important;
-    max-width: 100%;
+    height: auto;
     margin: 0 auto !important;
-    display: flex;
-  }
-
-  .sobre-foto img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* Slider */
-  .tono-control {
-    grid-column: 1;
     justify-self: center !important;
-    width: 100% !important;
-    max-width: 320px !important;
-    margin: 0 auto !important;
-    box-sizing: border-box;
   }
 
-  .tono-control input[type="range"] {
-    display: block;
+  .galeria {
+    width: 100%;
+  }
+
+  .galeria figure {
+    width: 100%;
+  }
+
+  .galeria img {
     width: 100% !important;
-    margin: 0 auto;
+  }
+
+  .destacados .cita {
+    text-align: left !important;
+    padding-left: 0 !important;
   }
 }
 </style>
