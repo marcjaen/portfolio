@@ -534,6 +534,24 @@ a.tray-fila:hover .obra-tit{color:var(--acento)}
 .galeria figcaption a{color:inherit;text-decoration:none;transition:color 0.2s}
 .galeria figcaption a:hover{color:var(--acento)}
 
+/* ---------- vídeo (lista de reproducción de YouTube) ---------- */
+.video-wrap{
+  margin-top:1.1rem;
+  aspect-ratio:16/9;
+  background:var(--fondo-alt);
+  border:1px solid var(--linea);
+}
+.video-wrap iframe{width:100%;height:100%;border:0;display:block}
+.video-nota{
+  font-family:var(--inter);
+  font-size:0.72rem;
+  letter-spacing:0.03em;
+  color:var(--gris);
+  margin-top:0.8rem;
+}
+.video-nota a{color:inherit;transition:color 0.2s}
+.video-nota a:hover{color:var(--acento)}
+
 /* ---------- footer ---------- */
 footer{
   padding:2rem 4rem;
@@ -780,10 +798,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     <div class="sec-label">Trayectoria</div>
 
     <div class="tray-lista">
-      <div class="tray-fila">
-        <div class="tray-cab"><span class="obra-tit">Prensa en el Tribeca Festival Lisboa</span><span class="obra-meta"><span>Diciembre 2026</span></span></div>
-        <div class="obra-desc">Cobertura de prensa, con ruedas de prensa de Bob Odenkirk y Alec Baldwin, entre otros.</div>
-      </div>
       <a class="tray-fila" href="certificado-cinema-jove.pdf" target="_blank" rel="noopener noreferrer">
         <div class="tray-cab"><span class="obra-tit">Jurado de cortometrajes en Cinema Jove</span><span class="obra-meta"><span>Junio 2026</span></span></div>
         <div class="obra-desc">41ª edición de Cinema Jove, festival internacional de cine de València.</div>
@@ -842,6 +856,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{
         <figcaption><a href="https://indyrock.es/benicassim.htm" target="_blank" rel="noopener noreferrer">FIB 2026 · Ambiente</a></figcaption>
       </figure>
     </div>
+
+    <!-- VÍDEOS: preguntas en el Tribeca Festival Lisboa (lista de YouTube) -->
+    <div class="video-wrap">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/videoseries?list=PLJZPGhAJkcfI"
+        title="Preguntas de Marc Jaén en el Tribeca Festival Lisboa"
+        loading="lazy"
+        allow="encrypted-media; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+    <p class="video-nota">
+      Preguntas en las ruedas de prensa del Tribeca Festival Lisboa ·
+      <a href="https://35milimetros.es/tribeca-lisboa-2026-cronica/" target="_blank" rel="noopener noreferrer">Leer la crónica</a>
+    </p>
   </div>
 
 </main>
