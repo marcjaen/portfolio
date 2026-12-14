@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#12132e">
 <link rel="canonical" href="https://marcjaen.es/menciones.html">
-<script src="celuloide.js"></script>
+<script src="celuloide.js?v=2"></script>
 <link rel="icon" type="image/png" href="/logomarc.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -254,6 +254,8 @@ footer {
 .menciones-lista .mencion:first-child, .mencion { border-top: 1px solid rgba(217,138,112,.7); }
 .mencion { padding: 1.2rem 1.35rem; border: 1px solid rgba(238,233,223,.16); border-top-color: rgba(217,138,112,.7); background: rgba(27,30,58,.56); transition: border-color .2s; }
 .mencion:hover { border-color: rgba(217,138,112,.5); }
+body { display: flex; flex-direction: column; }
+.contenido { flex: 1 0 auto; width: 100%; }
 @media (max-width: 768px) {
   nav { padding: .85rem 1.1rem; }
   .nav-links { gap: .75rem 1rem; }
