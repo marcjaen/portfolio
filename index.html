@@ -524,11 +524,13 @@ a.tray-fila:hover .obra-tit{color:var(--acento)}
 /* ---------- ruedas de prensa: reproductor + lista ---------- */
 .prensa-video{
   display:grid;
-  grid-template-columns:1.7fr 1fr;
+  grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
   gap:1.1rem;
   align-items:stretch;
 }
 .video-wrap{
+  width:100%;
+  align-self:start;
   aspect-ratio:16/9;
   background:var(--fondo-alt);
   border:1px solid var(--linea);
@@ -550,7 +552,7 @@ a.tray-fila:hover .obra-tit{color:var(--acento)}
   column-gap:0.8rem;
   align-items:baseline;
   text-align:left;
-  padding:0.7rem 1rem;
+  padding:0.4rem 1rem;
   background:none;
   border:none;
   border-left:2px solid transparent;
@@ -574,6 +576,8 @@ a.tray-fila:hover .obra-tit{color:var(--acento)}
 .video-lista button:hover .vl-quien,
 .video-lista button[aria-current="true"] .vl-quien{color:var(--acento)}
 .vl-dur{
+  grid-column:2;
+  grid-row:1;
   font-family:var(--inter);
   font-size:0.65rem;
   letter-spacing:0.05em;
@@ -584,7 +588,7 @@ a.tray-fila:hover .obra-tit{color:var(--acento)}
   font-family:var(--courier);
   font-size:0.78rem;
   color:var(--gris);
-  line-height:1.45;
+  line-height:1.35;
   margin-top:0.15rem;
 }
 .video-nota{
@@ -647,7 +651,7 @@ footer{
   .sobre-texto{text-align:left;width:100%}
   .destacado img{width:56px;height:56px}
   .cat-grid{grid-template-columns:1fr}
-  .prensa-video{grid-template-columns:1fr}
+  .prensa-video{grid-template-columns:minmax(0,1fr)}
   .galeria{grid-template-columns:repeat(2,1fr);gap:0.8rem}
   .galeria figure:first-child,
   .galeria figure:last-child{grid-column:1 / -1}
@@ -752,7 +756,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
       <div class="cat-card">
         <button class="cat-header" id="btn-articulos" onclick="toggleCat(this)" aria-expanded="false" aria-controls="cat-articulos">
           <span class="cat-titulo">Artículos destacados</span>
-          <span class="cat-meta"><span class="cat-count">7</span><span class="cat-arrow" aria-hidden="true">›</span></span>
+          <span class="cat-meta"><span class="cat-count">8</span><span class="cat-arrow" aria-hidden="true">›</span></span>
         </button>
         <div class="cat-body" id="cat-articulos" role="region" aria-labelledby="btn-articulos" inert>
           <a class="obra-fila" href="https://www.elsaltodiario.com/musica/vicent-ballester-cuando-un-nino-no-tiene-una-ensenanza-musical-se-le-corta-posibilidad-ser-feliz" target="_blank" rel="noopener noreferrer">
@@ -769,6 +773,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{
             <div class="obra-tit">Deambular en el interior del mito</div>
             <div class="obra-desc">Crónica y fotografías propias sobre el Festival Internacional de Benicàssim 2026.</div>
             <div class="obra-meta"><span>Indyrock</span><span>2026</span></div>
+          </a>
+          <a class="obra-fila" href="https://35milimetros.es/tribeca-lisboa-2026-cronica/" target="_blank" rel="noopener noreferrer">
+            <div class="obra-tit">Tribeca Festival Lisboa 2026: crónica</div>
+            <div class="obra-desc">Crónica del Tribeca Festival Lisboa, con preguntas en las ruedas de prensa a Alec Baldwin, Bob Odenkirk y Zosia Mamet, entre otros.</div>
+            <div class="obra-meta"><span>35mm</span><span>Diciembre 2026</span></div>
           </a>
           <a class="obra-fila" href="https://35milimetros.es/doclisboa-2026-reportaje-y-criticas/" target="_blank" rel="noopener noreferrer">
             <div class="obra-tit">Doclisboa 2026: reportaje y críticas</div>
