@@ -84,7 +84,18 @@
   --inter:'Inter',sans-serif;
 }
 html{scroll-behavior:smooth}
-body{background:var(--fondo);color:var(--tinta);font-family:var(--courier);min-height:100vh;overflow-x:hidden}
+body{
+  background-color:var(--fondo);
+  background-image:url("fondo-azul-noche.png");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  color:var(--tinta);
+  font-family:var(--courier);
+  min-height:100vh;
+  overflow-x:hidden;
+}
 
 .sr-only{
   position:absolute;width:1px;height:1px;
