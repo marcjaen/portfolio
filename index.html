@@ -1145,6 +1145,54 @@ footer{
   .marc-mail{font-size:.56rem}
   .destacado img{width:70px;height:70px}
 }
+  <style>
+/* AJUSTES FINALES */
+
+/* 1. Identidad: eliminar fondos, bordes y márgenes decorativos */
+.marc-identidad {
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.marc-logo-wrap {
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* 2. Biografía: eliminar la etiqueta PERFIL */
+.sobre-texto::before {
+    content: none;
+    display: none;
+}
+
+/* 3. Biografía: eliminar la línea naranja lateral */
+.sobre-texto {
+    border-left: none;
+}
+
+/* 4. Cita: eliminar la línea naranja lateral */
+.destacados .cita {
+    border-left: none;
+    padding-left: 0;
+}
+
+/* 5. Cronenberg: titular en una sola línea */
+.destacado-tit {
+    white-space: nowrap;
+    font-size: clamp(0.85rem, 1.5vw, 1.15rem);
+}
+
+/* Adaptación para móviles */
+@media (max-width: 768px) {
+    .destacado-tit {
+        white-space: normal;
+        font-size: 1.05rem;
+    }
+}
+</style>
 
 </style>
 </head>
