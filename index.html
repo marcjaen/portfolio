@@ -877,10 +877,11 @@ footer {
 .galeria figure.pend img { filter: grayscale(1) brightness(.45) blur(6px); transform: scale(1.08); transition: none; }
 .lb:not([hidden]) { animation: lbin .3s ease; }
 @keyframes lbin { from { opacity: 0; } }
-@media (min-width: 769px) {
-  .galeria { gap: .7rem; }
-  .galeria img { aspect-ratio: 3 / 2; }
-}
+.galeria { display: flex; flex-wrap: wrap; gap: .5rem; }
+.galeria::after { content: ''; flex-grow: 999; }
+.galeria figure { flex: var(--ar,1.5) 1 calc(var(--ar,1.5) * 270px); min-width: 0; }
+.galeria figure:nth-child(n) img { height: auto; aspect-ratio: auto; object-fit: contain; }
+@media (max-width: 768px) { .galeria figure { flex-basis: calc(var(--ar,1.5) * 150px); } }
 .lb { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; background: rgba(9,11,24,.95); }
 .lb[hidden] { display: none; }
 .lb figure { max-width: min(90vw,1300px); margin: 0; text-align: center; }
@@ -1149,27 +1150,27 @@ footer {
 
     <div class="galeria">
       <figure>
-        <img src="leffest-dafoe.jpg" alt="Willem Dafoe en el LEFFEST 2026, fotografía de Marc Jaén" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <img src="leffest-dafoe.jpg" alt="Willem Dafoe en el LEFFEST 2026, fotografía de Marc Jaén" onerror="this.closest('figure').style.display='none'">
         <figcaption>LEFFEST 2026 · Willem Dafoe</figcaption>
       </figure>
       <figure>
-        <img src="leffest-cronenberg.jpg" alt="David Cronenberg en el LEFFEST 2026, fotografía de Marc Jaén" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <img src="leffest-cronenberg.jpg" alt="David Cronenberg en el LEFFEST 2026, fotografía de Marc Jaén" onerror="this.closest('figure').style.display='none'">
         <figcaption>LEFFEST 2026 · David Cronenberg</figcaption>
       </figure>
       <figure>
-        <img src="doclisboa.jpg" alt="Rueda de prensa con Margarida Gil en Doclisboa 2026, fotografía de Marc Jaén" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <img src="doclisboa.jpg" alt="Rueda de prensa con Margarida Gil en Doclisboa 2026, fotografía de Marc Jaén" onerror="this.closest('figure').style.display='none'">
         <figcaption><a href="https://35milimetros.es/doclisboa-2026-reportaje-y-criticas/" target="_blank" rel="noopener noreferrer">Doclisboa 2026 · Rueda de prensa con Margarida Gil</a></figcaption>
       </figure>
       <figure>
-        <img src="festa-cinema-frances.jpg" alt="Festa do Cinema Francês 2026, fotografía de Marc Jaén" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <img src="festa-cinema-frances.jpg" alt="Festa do Cinema Francês 2026, fotografía de Marc Jaén" onerror="this.closest('figure').style.display='none'">
         <figcaption><a href="https://35milimetros.es/festa-do-cinema-frances-2026-criticas/" target="_blank" rel="noopener noreferrer">Festa do Cinema Francês 2026 · Cobertura</a></figcaption>
       </figure>
       <figure>
-        <img src="fib-fratellis.jpg" alt="The Fratellis en el Festival Internacional de Benicàssim 2026, fotografía de Marc Jaén" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <img src="fib-fratellis.jpg" alt="The Fratellis en el Festival Internacional de Benicàssim 2026, fotografía de Marc Jaén" onerror="this.closest('figure').style.display='none'">
         <figcaption><a href="https://indyrock.es/benicassim.htm" target="_blank" rel="noopener noreferrer">FIB 2026 · The Fratellis</a></figcaption>
       </figure>
       <figure>
-        <img src="fib-ambiente.jpg" alt="Ambiente del Festival Internacional de Benicàssim 2026, fotografía de Marc Jaén" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <img src="fib-ambiente.jpg" alt="Ambiente del Festival Internacional de Benicàssim 2026, fotografía de Marc Jaén" onerror="this.closest('figure').style.display='none'">
         <figcaption><a href="https://indyrock.es/benicassim.htm" target="_blank" rel="noopener noreferrer">FIB 2026 · Ambiente</a></figcaption>
       </figure>
     </div>
@@ -1318,6 +1319,7 @@ function toggleCat(header) {
   const lb = document.getElementById('lb'), lbi = lb.querySelector('img'), lbc = lb.querySelector('figcaption');
   let cur = 0, op = null;
   const vis = () => figs.filter(f => f.offsetParent);
+  figs.forEach(f => { const im = f.querySelector('img'), set = () => { if (im.naturalWidth) f.style.setProperty('--ar', (im.naturalWidth / im.naturalHeight).toFixed(4)); }; im.complete ? set() : im.addEventListener('load', set); });
   function show(n) { const v = vis(); cur = (n + v.length) % v.length; const im = v[cur].querySelector('img'); lbi.src = im.currentSrc || im.src; lbi.alt = im.alt; lbc.innerHTML = v[cur].querySelector('figcaption').innerHTML; }
   function open(f) { op = document.activeElement; show(vis().indexOf(f)); lb.hidden = false; document.documentElement.style.overflow = 'hidden'; lb.querySelector('.x').focus(); }
   function close() { lb.hidden = true; document.documentElement.style.overflow = ''; if (op) op.focus(); }
