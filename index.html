@@ -1234,6 +1234,21 @@ footer{
         overflow-wrap: break-word;
     }
 }
+  @media (max-width: 768px) {
+    section:has(.sobre-texto) img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    section:has(.sobre-texto) input[type="range"] {
+        display: block;
+        width: min(100%, 320px);
+        margin: 1rem auto !important;
+    }
+}
 </style>
 
 </style>
