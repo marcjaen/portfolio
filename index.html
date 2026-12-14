@@ -1249,6 +1249,50 @@ footer{
         margin: 1rem auto !important;
     }
 }
+  /* ---------- AJUSTES FINALES ---------- */
+
+/* Identidad: eliminar marcos, bordes y fondos */
+.marc-identidad {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.marc-logo-wrap {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Biografía: eliminar la palabra PERFIL y la raya naranja */
+.sobre-texto {
+  border-left: none;
+}
+
+.sobre-texto::before {
+  content: none;
+}
+
+/* Destacado: título de Cronenberg en una sola línea */
+.destacado-tit {
+  max-width: none;
+  font-size: clamp(.9rem, 1.5vw, 1.1rem);
+  white-space: nowrap;
+}
+
+/* Cita: eliminar la raya naranja lateral */
+.destacados .cita {
+  border-left: none;
+  padding-left: 0;
+}
+
+/* En pantallas estrechas, permitir que el título se adapte */
+@media (max-width: 979px) {
+  .destacado-tit {
+    white-space: normal;
+  }
+}
 </style>
 
 </style>
