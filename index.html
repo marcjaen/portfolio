@@ -11,6 +11,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#12132e">
 <link rel="canonical" href="https://marcjaen.es/">
+<script src="celuloide.js"></script>
 <link rel="icon" type="image/png" href="/logomarc.png">
 
 <!-- Open Graph / redes sociales -->
@@ -66,7 +67,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -174,13 +175,13 @@ nav {
 /* Contenido y cabecera */
 .contenido {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 7rem 2.8rem 5rem;
+  padding: 7rem 2.4rem 5rem;
 }
 .sobre-grid {
   display: grid;
-  grid-template-columns: 190px minmax(0,1fr);
+  grid-template-columns: 240px minmax(0,1fr);
   grid-template-areas:
     'identidad identidad'
     'foto texto'
@@ -324,7 +325,7 @@ nav {
   justify-content: flex-start;
   align-self: stretch;
   width: 100%;
-  max-width: 680px;
+  max-width: none;
   min-width: 0;
   padding: 0;
   border: 0;
@@ -337,7 +338,7 @@ nav {
   margin: 0;
   color: var(--tinta);
   font-family: var(--courier);
-  font-size: 1rem;
+  font-size: 1.08rem;
   line-height: 1.8;
   letter-spacing: 0;
   transition: opacity .2s;
@@ -393,101 +394,26 @@ input[type=range].slider::-moz-range-thumb {
   cursor: pointer;
 }
 
-/* Destacado y cita */
-.destacados {
-  position: relative;
-  width: 100%;
-  margin: 0 0 4.3rem;
-  padding: 1.15rem 0 0;
-  border: 0;
-  border-top: 1px solid rgba(238,233,223,.36);
-  background: transparent;
-  text-align: left;
-}
-.destacados > .sec-label {
-  display: flex;
-  width: 100%;
-  margin-bottom: 1rem;
-  padding: 0;
-  color: var(--acento);
-  background: transparent;
-  font-size: .66rem;
-  font-weight: 400;
-}
-.destacados > .sec-label::after { display: block; }
-.destacado {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  margin: 0;
-  padding: .1rem 0 1rem;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-decoration: none;
-  transition: color .2s;
-}
-.destacado:hover { background: transparent; }
-.destacado:hover .destacado-tit { color: var(--acento); }
-.destacado img {
-  display: block;
-  flex: 0 0 100px;
-  width: 100px;
-  height: 100px;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--linea);
-  object-fit: cover;
-}
-.destacado-etiqueta {
-  margin-bottom: .4rem;
-  color: var(--acento2);
-  font-family: var(--inter);
-  font-size: .61rem;
-  letter-spacing: .17em;
-  text-transform: uppercase;
-}
-.destacado-tit {
-  max-width: none;
-  color: var(--tinta);
-  font-family: var(--courier);
-  font-size: clamp(1rem,1.8vw,1.25rem);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -.025em;
-  white-space: nowrap;
-  transition: color .2s;
-}
-.cita {
-  margin-top: .15rem;
-  padding: .9rem 0 .1rem;
-  border-top: 1px solid var(--linea);
-  border-left: 0;
-  text-align: left;
-}
-.cita blockquote {
-  color: var(--tinta);
-  font-family: var(--courier);
-  font-size: .98rem;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 1.58;
-  letter-spacing: 0;
-}
-.cita figcaption {
-  margin-top: .55rem;
-  color: var(--gris);
-  font-family: var(--inter);
-  font-size: .62rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.cita cite { color: var(--acento); font-style: normal; }
+/* Destacado: notas */
+.destacados { margin: 0 0 3.2rem; padding-top: 1.15rem; border-top: 1px solid rgba(238,233,223,.36); }
+.destacados > .sec-label { margin-bottom: 1.6rem; font-size: .66rem; }
+.notas { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: start; }
+.nota { position: relative; display: block; padding: 1.7rem 1.6rem 1.4rem; color: #1b1e3a; text-decoration: none; box-shadow: 0 10px 24px rgba(0,0,0,.35); transition: transform .25s; background: repeating-linear-gradient(#efe9da 0 1.7rem, rgba(27,30,58,.045) 1.7rem calc(1.7rem + 1px)); }
+.nota-pieza { display: flex; gap: 1.4rem; align-items: center; transform: rotate(-1.1deg); }
+.nota-cita { margin: 1.2rem 0 0; transform: rotate(1.2deg); }
+.nota:hover { transform: rotate(0) translateY(-4px); }
+.nota::before { content: ''; position: absolute; top: -12px; left: 50%; width: 92px; height: 24px; margin-left: -46px; background: rgba(217,138,112,.75); transform: rotate(-3deg); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.nota img { flex: 0 0 120px; width: 120px; height: 150px; padding: 6px 6px 22px; background: #fff; object-fit: cover; box-shadow: 0 3px 8px rgba(0,0,0,.3); transform: rotate(2deg); }
+.destacado-etiqueta { margin-bottom: .4rem; color: #8b4a36; font: .61rem var(--inter); letter-spacing: .17em; text-transform: uppercase; }
+.destacado-tit { color: #1b1e3a; font-family: var(--courier); font-size: clamp(1.05rem,1.8vw,1.4rem); font-weight: 700; line-height: 1.3; letter-spacing: -.025em; transition: color .2s; }
+.nota:hover .destacado-tit { color: #a8482b; }
+.nota blockquote { font-size: 1.02rem; font-weight: 700; line-height: 1.6; }
+.nota figcaption { margin-top: .8rem; color: #454a66; font: .62rem var(--inter); letter-spacing: .12em; text-transform: uppercase; }
+.nota cite { color: #8b4a36; font-style: normal; }
 
 /* Secciones y categorías */
 .obras-sec, .trayectoria-sec { scroll-margin-top: 5rem; }
-.trayectoria-sec, .coberturas-sec { margin-top: 4.7rem; }
+.trayectoria-sec, .coberturas-sec { margin-top: 3.6rem; }
 .sec-label {
   display: flex;
   align-items: center;
@@ -817,7 +743,7 @@ footer {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 2rem max(2.8rem,calc((100vw - 1040px)/2 + 2.8rem));
+  padding: 2rem 2.4rem;
   border-top: 1px solid rgba(238,233,223,.22);
   background: rgba(13,16,34,.82);
 }
@@ -932,9 +858,54 @@ footer {
   footer { padding-right: 1rem; padding-left: 1rem; }
 }
 
+/* Máquina de escribir */
+.marc-nombre .l { display: inline-block; white-space: pre; transition: transform .14s steps(3); transition-delay: calc(var(--i) * 38ms); }
+.marc-nombre.teclea .l { transform: translate(var(--x),var(--y)) rotate(var(--r)); }
+
+@media (max-width: 768px) {
+  .notas { grid-template-columns: minmax(0,1fr); gap: 2rem; }
+  .nota img { flex-basis: 84px; width: 84px; height: 106px; }
+}
+
+/* Fotogramas y galería */
+.lienzo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 90; pointer-events: none; }
+.galeria figure { transition: opacity .6s; }
+.galeria.pend figure { opacity: 0; pointer-events: none; }
+.galeria img { cursor: zoom-in; }
+@media (min-width: 769px) {
+  .galeria { width: calc(100vw - 2.4rem); margin-left: calc(50% - 50vw + 1.2rem); gap: .7rem; }
+  .galeria img { aspect-ratio: 3 / 2; }
+}
+.lb { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; background: rgba(9,11,24,.95); }
+.lb[hidden] { display: none; }
+.lb figure { max-width: min(90vw,1300px); margin: 0; text-align: center; }
+.lb img { max-width: 100%; max-height: 80vh; border: 8px solid #eee9df; }
+.lb figcaption { margin-top: .8rem; color: var(--sub); font: .7rem var(--inter); letter-spacing: .1em; }
+.lb figcaption a { color: inherit; }
+.lb button { width: 3rem; height: 3rem; border: 1px solid var(--linea); background: none; color: var(--tinta); font: 1.6rem var(--inter); cursor: pointer; }
+.lb button:hover { border-color: var(--acento); color: var(--acento); }
+.lb .x { position: absolute; top: 1rem; right: 1rem; }
+@media (max-width: 768px) { .lb { padding: 1rem .5rem; gap: .3rem; } .lb button { width: 2.2rem; } .per { padding: 1rem; } }
+
+/* Titulares */
+.titulares { margin: 3.6rem 0 0; }
+.tit-cab { display: flex; align-items: center; gap: 1rem; }
+.tit-cab .sec-label { flex: 1; margin-bottom: 0; }
+.tit-ctl { display: flex; align-items: center; gap: .5rem; }
+.tit-ctl button { width: 2.2rem; height: 2.2rem; border: 1px solid rgba(217,138,112,.5); background: none; color: var(--acento); font: 1.1rem var(--inter); cursor: pointer; }
+.tit-ctl button:hover { background: var(--acento); color: var(--fondo); }
+.tit-ctl span { min-width: 3rem; color: var(--gris); font: .65rem var(--inter); letter-spacing: .1em; text-align: center; }
+.tit-escena { display: flex; justify-content: center; padding: 1.6rem 0; touch-action: pan-y; }
+.per { display: block; width: min(100%,1000px); padding: 1.1rem 1.8rem 1.6rem; background: #e9e2cf; color: #17182c; text-align: center; text-decoration: none; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+.per-cab { display: flex; justify-content: space-between; padding-bottom: .5rem; border-bottom: 3px double #17182c; font: .62rem var(--inter); letter-spacing: .14em; text-transform: uppercase; }
+.per-nom { margin: .5rem 0; font: 900 clamp(1.5rem,4vw,2.4rem) 'Playfair Display',Georgia,serif; letter-spacing: .06em; text-transform: uppercase; }
+.per-tit { padding-top: .7rem; border-top: 1px solid #17182c; font: 900 clamp(1.3rem,3vw,2.2rem)/1.15 'Playfair Display',Georgia,serif; }
+.per-desc { max-width: 60ch; margin: .8rem auto 0; font: 1rem/1.55 Georgia,serif; }
+.per-leer { display: inline-block; margin-top: .9rem; color: #a8482b; font: .64rem var(--inter); letter-spacing: .16em; text-transform: uppercase; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
@@ -962,7 +933,6 @@ footer {
         <p class="marc-subtitulo">Periodista cultural</p>
         <div class="marc-datos">
           <a href="mailto:marcjaen@marcjaen.es" class="marc-mail">marcjaen@marcjaen.es</a>
-          <a href="cv-marc-jaen.pdf" target="_blank" rel="noopener noreferrer" class="marc-mail">Descargar CV ↓</a>
         </div>
       </div>
     </div>
@@ -983,23 +953,22 @@ footer {
     </div>
   </div>
 
-  <!-- DESTACADO + CITA: piezas editoriales destacadas -->
+  <!-- DESTACADO: notas -->
   <div class="destacados">
     <div class="sec-label">Destacado</div>
-
-    <!-- PIEZA DESTACADA -->
-    <a class="destacado" href="https://35milimetros.es/leffest-2026-reportaje-y-criticas/" target="_blank" rel="noopener noreferrer">
-      <img src="cronenberg-poster.jpg" alt="Póster de Videodrome firmado por David Cronenberg" onerror="this.style.display='none'">
-      <div>
-        <div class="destacado-etiqueta">Crónica · LEFFEST 2026 · 35mm</div>
-        <div class="destacado-tit">Cara a cara con Cronenberg y Dafoe: crónica del LEFFEST 2026</div>
-      </div>
-    </a>
-
-    <figure class="cita">
-      <blockquote>«La desconfianza se contagia más rápido que cualquier dato. Un sistema que confía en sí mismo no pone trabas al voto, sea desde Lisboa o desde Lugo.»</blockquote>
-      <figcaption>Marc Jaén, <cite>El País</cite> · Octubre 2026</figcaption>
-    </figure>
+    <div class="notas">
+      <a class="nota nota-pieza" href="https://35milimetros.es/leffest-2026-reportaje-y-criticas/" target="_blank" rel="noopener noreferrer">
+        <img src="cronenberg-poster.jpg" alt="Póster de Videodrome firmado por David Cronenberg" onerror="this.style.display='none'">
+        <div>
+          <div class="destacado-etiqueta">Crónica · LEFFEST 2026 · 35mm</div>
+          <div class="destacado-tit">Cara a cara con Cronenberg y Dafoe: crónica del LEFFEST 2026</div>
+        </div>
+      </a>
+      <figure class="nota nota-cita">
+        <blockquote>«La desconfianza se contagia más rápido que cualquier dato. Un sistema que confía en sí mismo no pone trabas al voto, sea desde Lisboa o desde Lugo.»</blockquote>
+        <figcaption>Marc Jaén, <cite>El País</cite> · Octubre 2026</figcaption>
+      </figure>
+    </div>
   </div>
 
   <!-- OBRA: 35mm + Artículos, Ensayo, Audiovisual -->
@@ -1175,12 +1144,12 @@ footer {
 
     <div class="galeria">
       <figure>
-        <img src="leffest-cronenberg.jpg" alt="David Cronenberg en el LEFFEST 2026, fotografía de Marc Jaén" loading="lazy" onerror="this.closest('figure').style.display='none'">
-        <figcaption>LEFFEST 2026 · David Cronenberg</figcaption>
-      </figure>
-      <figure>
         <img src="leffest-dafoe.jpg" alt="Willem Dafoe en el LEFFEST 2026, fotografía de Marc Jaén" loading="lazy" onerror="this.closest('figure').style.display='none'">
         <figcaption>LEFFEST 2026 · Willem Dafoe</figcaption>
+      </figure>
+      <figure>
+        <img src="leffest-cronenberg.jpg" alt="David Cronenberg en el LEFFEST 2026, fotografía de Marc Jaén" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption>LEFFEST 2026 · David Cronenberg</figcaption>
       </figure>
       <figure>
         <img src="doclisboa.jpg" alt="Rueda de prensa con Margarida Gil en Doclisboa 2026, fotografía de Marc Jaén" loading="lazy" onerror="this.closest('figure').style.display='none'">
@@ -1201,6 +1170,23 @@ footer {
     </div>
   </div>
 
+  <!-- TITULARES -->
+  <div class="titulares" id="titulares" hidden>
+    <div class="tit-cab">
+      <div class="sec-label">Titulares</div>
+      <div class="tit-ctl"><button type="button" id="titPrev" aria-label="Titular anterior">‹</button><span id="titCnt">1 / 3</span><button type="button" id="titNext" aria-label="Titular siguiente">›</button></div>
+    </div>
+    <div class="tit-escena" id="titEscena" tabindex="0" aria-label="Titulares de mis publicaciones. Usa las flechas para cambiar.">
+      <a class="per" id="periodico" target="_blank" rel="noopener noreferrer">
+        <div class="per-cab"><span id="perFecha"></span><span id="perEd"></span></div>
+        <div class="per-nom" id="perNom"></div>
+        <h3 class="per-tit" id="perTit"></h3>
+        <p class="per-desc" id="perDesc"></p>
+        <span class="per-leer">Leer la pieza →</span>
+      </a>
+    </div>
+  </div>
+
 </main>
 
 <footer id="contacto">
@@ -1210,6 +1196,13 @@ footer {
     <a href="mailto:marcjaen@marcjaen.es" class="footer-contacto">Contacta</a>
   </div>
 </footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
+  <button type="button" class="x" aria-label="Cerrar">✕</button>
+  <button type="button" class="p" aria-label="Foto anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="n" aria-label="Foto siguiente">›</button>
+</div>
 
 <script>
 const bios = [
@@ -1273,6 +1266,103 @@ function toggleCat(header) {
     btn.setAttribute('aria-current', 'true');
     marco.src = base + btn.dataset.video + '?autoplay=1';
   });
+})();
+
+// Nombre como máquina de escribir
+(function () {
+  const h = document.querySelector('.marc-nombre'); if (!h) return;
+  const txt = h.textContent; h.setAttribute('aria-label', txt); h.textContent = '';
+  [...txt].forEach((c, i) => { const s = document.createElement('span'); s.className = 'l'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i); s.textContent = c === ' ' ? '\u00a0' : c; h.appendChild(s); });
+  const L = [...h.children], R = a => ((Math.random() - .5) * 2 * a).toFixed(1);
+  h.addEventListener('mouseenter', () => { L.forEach(s => { s.style.setProperty('--x', R(2) + 'px'); s.style.setProperty('--y', R(5) + 'px'); s.style.setProperty('--r', R(5) + 'deg'); }); h.classList.add('teclea'); });
+  h.addEventListener('mouseleave', () => h.classList.remove('teclea'));
+})();
+
+
+// Titulares: 3 publicaciones al azar, cambio sutil
+(function () {
+  const src = [...document.querySelectorAll('#cat-articulos .obra-fila, #cat-ensayo .obra-fila')].map(a => ({
+    href: a.href, tit: a.querySelector('.obra-tit').textContent, desc: a.querySelector('.obra-desc').textContent,
+    fuente: a.querySelector('.obra-meta span:first-child').textContent, fecha: a.querySelector('.obra-meta span:last-child').textContent }));
+  const box = document.getElementById('titulares'); if (src.length < 3 || !box) return;
+  const pick = src.sort(() => Math.random() - .5).slice(0, 3), per = document.getElementById('periodico'), esc = document.getElementById('titEscena');
+  const $ = id => document.getElementById(id), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, busy = false, wheelT = 0;
+  function pinta() { const p = pick[i]; per.href = p.href; $('perFecha').textContent = p.fecha; $('perEd').textContent = 'Nº ' + (i + 1) + ' / 3'; $('perNom').textContent = p.fuente; $('perTit').textContent = p.tit; $('perDesc').textContent = p.desc; $('titCnt').textContent = (i + 1) + ' / 3'; }
+  async function go(d) {
+    if (busy) return; busy = true; const n = (i + d + 3) % 3;
+    if (reduce) { i = n; pinta(); busy = false; return; }
+    const a1 = per.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
+    await a1.finished; i = n; pinta();
+    const a2 = per.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 420, easing: 'ease-out' });
+    a1.cancel(); await a2.finished; busy = false;
+  }
+  pinta(); box.hidden = false;
+  $('titPrev').onclick = () => go(-1); $('titNext').onclick = () => go(1);
+  esc.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+  let x0 = null;
+  esc.addEventListener('pointerdown', e => x0 = e.clientX);
+  esc.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 50) go(e.clientX < x0 ? 1 : -1); x0 = null; });
+  esc.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 20) { e.preventDefault(); if (Date.now() - wheelT > 800) { wheelT = Date.now(); go(e.deltaX > 0 ? 1 : -1); } } }, { passive: false });
+})();
+
+// Coberturas: ampliar fotos + lluvia de fotogramas que forman la galería
+(function () {
+  const gal = document.querySelector('#coberturas .galeria'); if (!gal) return;
+  const figs = [...gal.querySelectorAll('figure')], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lb = document.getElementById('lb'), lbi = lb.querySelector('img'), lbc = lb.querySelector('figcaption');
+  let cur = 0, op = null;
+  const vis = () => figs.filter(f => f.offsetParent);
+  function show(n) { const v = vis(); cur = (n + v.length) % v.length; const im = v[cur].querySelector('img'); lbi.src = im.currentSrc || im.src; lbi.alt = im.alt; lbc.innerHTML = v[cur].querySelector('figcaption').innerHTML; }
+  function open(f) { op = document.activeElement; show(vis().indexOf(f)); lb.hidden = false; document.documentElement.style.overflow = 'hidden'; lb.querySelector('.x').focus(); }
+  function close() { lb.hidden = true; document.documentElement.style.overflow = ''; if (op) op.focus(); }
+  figs.forEach(f => { const im = f.querySelector('img'); im.tabIndex = 0; im.setAttribute('role', 'button'); im.setAttribute('aria-label', 'Ampliar: ' + im.alt);
+    im.addEventListener('click', () => open(f)); im.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(f); } }); });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.x')) close(); else if (e.target.closest('.p')) show(cur - 1); else if (e.target.closest('.n')) show(cur + 1); });
+  addEventListener('keydown', e => { if (lb.hidden) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1);
+    else if (e.key === 'Tab') { e.preventDefault(); const b = [...lb.querySelectorAll('button')], k = b.indexOf(document.activeElement); b[(k + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); } });
+
+  if (reduce) return;
+  gal.classList.add('pend');
+  const reveal = () => gal.classList.remove('pend');
+  const load = f => new Promise(r => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / im.naturalWidth), c = document.createElement('canvas'); c.width = im.naturalWidth * k; c.height = im.naturalHeight * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); r({ f, c, img: f.querySelector('img') }); }; im.onerror = () => r(null); im.src = f.querySelector('img').src; });
+  const ready = Promise.race([Promise.all(figs.map(load)), new Promise(r => setTimeout(() => r([]), 7000))]);
+  let ran = false;
+  new IntersectionObserver((en, ob) => { if (en[0].isIntersecting && !ran) { ran = true; ob.disconnect(); ready.then(P => run(P.filter(p => p && p.f.offsetParent))); } }, { rootMargin: '0px 0px -25% 0px' }).observe(gal);
+
+  function run(P) {
+    if (!P.length) { reveal(); return; }
+    const cv = document.createElement('canvas'); cv.className = 'lienzo'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+    const x = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), C = 8, R = 6, rnd = Math.random;
+    const fit = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }; fit(); addEventListener('resize', fit);
+    const T = [];
+    P.forEach((p, k) => { for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) T.push({ k, c, r, d: rnd() * 1000, f: 1300 + rnd() * 700, x0: rnd(), y0: -80 - rnd() * 200, u: rnd() * 1.1 - .05, v: rnd() * 1.1 - .05, a: 12 + rnd() * 50, q: 1 + rnd() * 2, ph: rnd() * 6.28, sp: (rnd() < .5 ? -1 : 1) * (3 + rnd() * 4), rs: (rnd() - .5) * 1.2, fl: 6.28 * (1 + (rnd() * 3 | 0)), z: 34 + rnd() * 30, o: rnd() * 350 + (c + r) * 20, od: 750 + rnd() * 300 }); });
+    T.sort(() => rnd() - .5);
+    const TB = Math.max(...T.map(t => t.d + t.f)) + 250, END = TB + Math.max(...T.map(t => t.o + t.od));
+    const cl = v => Math.min(1, Math.max(0, v)), eio = e => e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2;
+    let t0 = null, fin = 0;
+    function paso(now) {
+      if (t0 === null) t0 = now;
+      const el = now - t0, W = innerWidth, g = gal.getBoundingClientRect(); x.clearRect(0, 0, W, innerHeight);
+      const S = P.map(p => { const b = p.img.getBoundingClientRect(), s = Math.max(b.width / p.c.width, b.height / p.c.height), cw = b.width / s, ch = b.height / s; return { b, sx: (p.c.width - cw) / 2, sy: (p.c.height - ch) / 2, cw, ch, tw: b.width / C, th: b.height / R }; });
+      for (const t of T) {
+        if (el < t.d) continue;
+        const s = S[t.k], sx = g.left + t.u * g.width, sy = g.top + t.v * g.height, w0 = Math.min(t.z, s.tw), h0 = w0 * s.th / s.tw;
+        const a = cl((el - t.d) / t.f), e = cl((el - TB - t.o) / t.od);
+        let cx, cy, ang, w, h, bw, fl = 1;
+        if (e <= 0) { const pr = Math.sin(a * Math.PI / 2), X = t.x0 * W; cx = X + (sx - X) * pr + Math.sin(a * 6.28 * t.q + t.ph) * t.a * (1 - a); cy = t.y0 + (sy - t.y0) * pr; ang = t.rs + t.sp * (1 - a); fl = Math.cos(t.fl * (1 - a)); w = w0; h = h0; bw = 3; }
+        else { const q = eio(e), lx = s.b.left + (t.c + .5) * s.tw, ly = s.b.top + (t.r + .5) * s.th; cx = sx + (lx - sx) * q; cy = sy + (ly - sy) * q - Math.sin(q * Math.PI) * 40; ang = t.rs * (1 - q); w = w0 + (s.tw - w0) * q; h = h0 + (s.th - h0) * q; bw = 3 * (1 - q); }
+        x.save(); x.translate(cx, cy); x.rotate(ang); x.scale(fl, 1);
+        if (bw > .1) { x.fillStyle = '#0e1122'; x.fillRect(-w / 2 - bw, -h / 2 - bw, w + 2 * bw, h + 2 * bw); x.fillStyle = 'rgba(238,233,223,.7)'; for (let j = 0; j < 3; j++) { const px = -w / 2 + (j + .5) * w / 3 - 1.2; x.fillRect(px, -h / 2 - bw + .7, 2.4, bw - 1.4); x.fillRect(px, h / 2 + .7, 2.4, bw - 1.4); } }
+        x.drawImage(P[t.k].c, s.sx + t.c * s.cw / C, s.sy + t.r * s.ch / R, s.cw / C, s.ch / R, -w / 2 - .4, -h / 2 - .4, w + .8, h + .8); x.restore();
+      }
+      if (el >= END && !fin) { fin = now; reveal(); }
+      if (fin && now - fin > 800) { cv.remove(); removeEventListener('resize', fit); return; }
+      requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+  }
 })();
 </script>
 </body>
