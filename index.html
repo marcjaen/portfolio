@@ -175,13 +175,13 @@ nav {
 /* Contenido y cabecera */
 .contenido {
   width: 100%;
-  max-width: 1380px;
+  max-width: none;
   margin: 0 auto;
-  padding: 7rem 2.4rem 5rem;
+  padding: 7rem 1.2rem 5rem;
 }
 .sobre-grid {
   display: grid;
-  grid-template-columns: 240px minmax(0,1fr);
+  grid-template-columns: 190px minmax(0,1fr);
   grid-template-areas:
     'identidad identidad'
     'foto texto'
@@ -189,7 +189,8 @@ nav {
   column-gap: 2.4rem;
   row-gap: 1.35rem;
   align-items: start;
-  margin-bottom: 3.6rem;
+  max-width: 984px;
+  margin: 0 auto 3.6rem;
   scroll-margin-top: 5rem;
 }
 .marc-identidad {
@@ -325,7 +326,7 @@ nav {
   justify-content: flex-start;
   align-self: stretch;
   width: 100%;
-  max-width: none;
+  max-width: 680px;
   min-width: 0;
   padding: 0;
   border: 0;
@@ -338,7 +339,7 @@ nav {
   margin: 0;
   color: var(--tinta);
   font-family: var(--courier);
-  font-size: 1.08rem;
+  font-size: 1rem;
   line-height: 1.8;
   letter-spacing: 0;
   transition: opacity .2s;
@@ -868,12 +869,16 @@ footer {
 }
 
 /* Fotogramas y galería */
-.lienzo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 90; pointer-events: none; }
-.galeria figure { transition: opacity .6s; }
-.galeria.pend figure { opacity: 0; pointer-events: none; }
-.galeria img { cursor: zoom-in; }
+.galeria figure { position: relative; }
+.galeria figure::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; transform: translateX(-102%); transition: transform 1.3s cubic-bezier(.76,0,.2,1) var(--d,0s);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='40'%3E%3Crect x='7' y='11' width='12' height='18' rx='2.5' fill='%23eee9df' fill-opacity='.5'/%3E%3C/svg%3E") right top repeat-y, #0d1022; background-size: 26px 40px, auto; }
+.galeria figure.pend::after { transform: translateX(0); transition: none; }
+.galeria img { cursor: zoom-in; transition: filter 1.8s ease var(--d,0s), transform 2s cubic-bezier(.2,.7,.2,1) var(--d,0s); }
+.galeria figure.pend img { filter: grayscale(1) brightness(.45) blur(6px); transform: scale(1.08); transition: none; }
+.lb:not([hidden]) { animation: lbin .3s ease; }
+@keyframes lbin { from { opacity: 0; } }
 @media (min-width: 769px) {
-  .galeria { width: calc(100vw - 2.4rem); margin-left: calc(50% - 50vw + 1.2rem); gap: .7rem; }
+  .galeria { gap: .7rem; }
   .galeria img { aspect-ratio: 3 / 2; }
 }
 .lb { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; background: rgba(9,11,24,.95); }
@@ -896,7 +901,7 @@ footer {
 .tit-ctl button:hover { background: var(--acento); color: var(--fondo); }
 .tit-ctl span { min-width: 3rem; color: var(--gris); font: .65rem var(--inter); letter-spacing: .1em; text-align: center; }
 .tit-escena { display: flex; justify-content: center; padding: 1.6rem 0; touch-action: pan-y; }
-.per { display: block; width: min(100%,1000px); padding: 1.1rem 1.8rem 1.6rem; background: #e9e2cf; color: #17182c; text-align: center; text-decoration: none; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+.per { display: block; width: 100%; padding: 1.1rem 1.8rem 1.6rem; background: #e9e2cf; color: #17182c; text-align: center; text-decoration: none; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
 .per-cab { display: flex; justify-content: space-between; padding-bottom: .5rem; border-bottom: 3px double #17182c; font: .62rem var(--inter); letter-spacing: .14em; text-transform: uppercase; }
 .per-nom { margin: .5rem 0; font: 900 clamp(1.5rem,4vw,2.4rem) 'Playfair Display',Georgia,serif; letter-spacing: .06em; text-transform: uppercase; }
 .per-tit { padding-top: .7rem; border-top: 1px solid #17182c; font: 900 clamp(1.3rem,3vw,2.2rem)/1.15 'Playfair Display',Georgia,serif; }
@@ -1324,45 +1329,9 @@ function toggleCat(header) {
     else if (e.key === 'Tab') { e.preventDefault(); const b = [...lb.querySelectorAll('button')], k = b.indexOf(document.activeElement); b[(k + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); } });
 
   if (reduce) return;
-  gal.classList.add('pend');
-  const reveal = () => gal.classList.remove('pend');
-  const load = f => new Promise(r => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / im.naturalWidth), c = document.createElement('canvas'); c.width = im.naturalWidth * k; c.height = im.naturalHeight * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); r({ f, c, img: f.querySelector('img') }); }; im.onerror = () => r(null); im.src = f.querySelector('img').src; });
-  const ready = Promise.race([Promise.all(figs.map(load)), new Promise(r => setTimeout(() => r([]), 7000))]);
-  let ran = false;
-  new IntersectionObserver((en, ob) => { if (en[0].isIntersecting && !ran) { ran = true; ob.disconnect(); ready.then(P => run(P.filter(p => p && p.f.offsetParent))); } }, { rootMargin: '0px 0px -25% 0px' }).observe(gal);
-
-  function run(P) {
-    if (!P.length) { reveal(); return; }
-    const cv = document.createElement('canvas'); cv.className = 'lienzo'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
-    const x = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), C = 8, R = 6, rnd = Math.random;
-    const fit = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }; fit(); addEventListener('resize', fit);
-    const T = [];
-    P.forEach((p, k) => { for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) T.push({ k, c, r, d: rnd() * 1000, f: 1300 + rnd() * 700, x0: rnd(), y0: -80 - rnd() * 200, u: rnd() * 1.1 - .05, v: rnd() * 1.1 - .05, a: 12 + rnd() * 50, q: 1 + rnd() * 2, ph: rnd() * 6.28, sp: (rnd() < .5 ? -1 : 1) * (3 + rnd() * 4), rs: (rnd() - .5) * 1.2, fl: 6.28 * (1 + (rnd() * 3 | 0)), z: 34 + rnd() * 30, o: rnd() * 350 + (c + r) * 20, od: 750 + rnd() * 300 }); });
-    T.sort(() => rnd() - .5);
-    const TB = Math.max(...T.map(t => t.d + t.f)) + 250, END = TB + Math.max(...T.map(t => t.o + t.od));
-    const cl = v => Math.min(1, Math.max(0, v)), eio = e => e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2;
-    let t0 = null, fin = 0;
-    function paso(now) {
-      if (t0 === null) t0 = now;
-      const el = now - t0, W = innerWidth, g = gal.getBoundingClientRect(); x.clearRect(0, 0, W, innerHeight);
-      const S = P.map(p => { const b = p.img.getBoundingClientRect(), s = Math.max(b.width / p.c.width, b.height / p.c.height), cw = b.width / s, ch = b.height / s; return { b, sx: (p.c.width - cw) / 2, sy: (p.c.height - ch) / 2, cw, ch, tw: b.width / C, th: b.height / R }; });
-      for (const t of T) {
-        if (el < t.d) continue;
-        const s = S[t.k], sx = g.left + t.u * g.width, sy = g.top + t.v * g.height, w0 = Math.min(t.z, s.tw), h0 = w0 * s.th / s.tw;
-        const a = cl((el - t.d) / t.f), e = cl((el - TB - t.o) / t.od);
-        let cx, cy, ang, w, h, bw, fl = 1;
-        if (e <= 0) { const pr = Math.sin(a * Math.PI / 2), X = t.x0 * W; cx = X + (sx - X) * pr + Math.sin(a * 6.28 * t.q + t.ph) * t.a * (1 - a); cy = t.y0 + (sy - t.y0) * pr; ang = t.rs + t.sp * (1 - a); fl = Math.cos(t.fl * (1 - a)); w = w0; h = h0; bw = 3; }
-        else { const q = eio(e), lx = s.b.left + (t.c + .5) * s.tw, ly = s.b.top + (t.r + .5) * s.th; cx = sx + (lx - sx) * q; cy = sy + (ly - sy) * q - Math.sin(q * Math.PI) * 40; ang = t.rs * (1 - q); w = w0 + (s.tw - w0) * q; h = h0 + (s.th - h0) * q; bw = 3 * (1 - q); }
-        x.save(); x.translate(cx, cy); x.rotate(ang); x.scale(fl, 1);
-        if (bw > .1) { x.fillStyle = '#0e1122'; x.fillRect(-w / 2 - bw, -h / 2 - bw, w + 2 * bw, h + 2 * bw); x.fillStyle = 'rgba(238,233,223,.7)'; for (let j = 0; j < 3; j++) { const px = -w / 2 + (j + .5) * w / 3 - 1.2; x.fillRect(px, -h / 2 - bw + .7, 2.4, bw - 1.4); x.fillRect(px, h / 2 + .7, 2.4, bw - 1.4); } }
-        x.drawImage(P[t.k].c, s.sx + t.c * s.cw / C, s.sy + t.r * s.ch / R, s.cw / C, s.ch / R, -w / 2 - .4, -h / 2 - .4, w + .8, h + .8); x.restore();
-      }
-      if (el >= END && !fin) { fin = now; reveal(); }
-      if (fin && now - fin > 800) { cv.remove(); removeEventListener('resize', fit); return; }
-      requestAnimationFrame(paso);
-    }
-    requestAnimationFrame(paso);
-  }
+  figs.forEach(f => f.classList.add('pend'));
+  const io = new IntersectionObserver(en => { let n = 0; en.forEach(e => { if (!e.isIntersecting) return; e.target.style.setProperty('--d', (n++ * .2) + 's'); e.target.classList.remove('pend'); io.unobserve(e.target); }); }, { threshold: .2, rootMargin: '0px 0px -8% 0px' });
+  figs.forEach(f => io.observe(f));
 })();
 </script>
 </body>
