@@ -172,6 +172,17 @@ nav {
 .nav-links a:hover,
 .nav-links a[aria-current="page"] { color: var(--acento); }
 
+/* Marca en la barra: solo en ordenador */
+.nav-marca { display: none; }
+@media (min-width: 900px) {
+  nav { padding-top: .6rem; padding-bottom: .6rem; }
+  .nav-marca { display: flex; align-items: center; gap: .75rem; margin-right: auto; color: var(--tinta); text-decoration: none; }
+  .nav-marca img { width: 2.6rem; height: 2.4rem; object-fit: contain; }
+  .nav-marca span { display: flex; flex-direction: column; line-height: 1.25; }
+  .nav-marca strong { font-size: 1.05rem; }
+  .nav-marca small { font-family: var(--inter); font-size: .7rem; color: var(--sub); }
+}
+
 /* Hero con vídeo */
 .hero {
   position: relative;
@@ -963,6 +974,13 @@ body { overflow-x: clip; }
 <body>
 
 <nav>
+  <a class="nav-marca" href="#inicio">
+    <img src="logomarcblanco.png" alt="">
+    <span>
+      <strong>Marc Jaén</strong>
+      <small>Periodista cultural</small>
+    </span>
+  </a>
   <ul class="nav-links">
     <li><a href="#sobre-mi">Sobre mí</a></li>
     <li><a href="#obras">Obra</a></li>
