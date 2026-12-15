@@ -912,6 +912,27 @@ footer {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Acreditaciones */
+.acr-grid { display: flex; gap: .6rem; overflow-x: auto !important; padding: 0 1.2rem 1rem; margin: 0 -1.2rem; overflow: hidden; }
+.acr { flex: 1 0 0; min-width: 100px; container-type: inline-size; position: relative; padding-top: 56px; transform-origin: 50% 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.acr:active { cursor: grabbing; }
+.acr::before { content: ""; position: absolute; top: 0; left: 50%; width: 46px; height: 62px; transform: translateX(-50%); background: var(--acento); clip-path: polygon(0 0,18% 0,50% 82%,82% 0,100% 0,58% 100%,42% 100%); }
+.acr-giro { display: grid; grid-template-columns: minmax(0,1fr); height: 100%; transition: transform .5s; transform-style: preserve-3d; }
+.acr.vuelta .acr-giro { transform: rotateY(180deg); }
+.acr-cara { min-width: 0; overflow-wrap: anywhere; grid-area: 1/1; display: flex; flex-direction: column; align-items: center; gap: .45rem; padding: 1.5rem 6cqw .9rem; border-radius: 10px; background: var(--tinta); color: #1b1e3a; text-align: center; font-family: var(--courier); backface-visibility: hidden; -webkit-backface-visibility: hidden; position: relative; }
+.acr-cara::before { content: ""; position: absolute; top: .55rem; width: 34px; height: 7px; border-radius: 4px; background: var(--fondo); }
+.acr-dorso { transform: rotateY(180deg); justify-content: center; }
+.acr-foto { width: 60cqw; height: 72cqw; object-fit: cover; pointer-events: none; }
+.acr-rol { align-self: stretch; background: #1b1e3a; color: var(--tinta); font-weight: 700; font-size: min(10.5cqw,1.05rem); padding: .25rem 0; white-space: nowrap; }
+.acr-nombre { font-weight: 700; font-size: clamp(.68rem,8cqw,.85rem); line-height: 1.3; }
+.acr-dato, .acr-humor { font-family: var(--inter); font-size: .65rem; line-height: 1.5; }
+.acr-humor { margin-top: auto; }
+.acr-dorso p { margin: 0; font-size: clamp(.64rem,7.5cqw,.8rem); line-height: 1.5; }
+.acr-dorso a { color: inherit; font-weight: 700; font-size: .8rem; }
+.acr-btn { font: inherit; font-family: var(--inter); font-size: .65rem; background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; padding: .3rem; }
+@media (max-width: 760px) { .acr { min-width: 135px; touch-action: auto; } }
+@media (prefers-reduced-motion: reduce) { .acr-giro { transition: none; } }
 </style>
 </head>
 <body>
@@ -1347,6 +1368,83 @@ function toggleCat(header) {
   figs.forEach(f => f.classList.add('pend'));
   const io = new IntersectionObserver(en => { let n = 0; en.forEach(e => { if (!e.isIntersecting) return; e.target.style.setProperty('--d', (n++ * .2) + 's'); e.target.classList.remove('pend'); io.unobserve(e.target); }); }, { threshold: .2, rootMargin: '0px 0px -8% 0px' });
   figs.forEach(f => io.observe(f));
+})();
+</script>
+<script>
+// Trayectoria: acreditaciones colgadas que se balancean y se giran
+(function () {
+  const lista = document.querySelector('.tray-lista');
+  if (!lista) return;
+  // [cargo, comentario, filtro de la foto, encuadre]
+  const extra = [
+    ['JURADO', 'Cara de haber visto 40 cortos', 'grayscale(1) contrast(1.4)', '50% 20%'],
+    ['VOLUNTARIO', 'Sobrevive a base de café', 'saturate(.35) brightness(.9)', '50% 40%'],
+    ['AYUDANTE', '¿Alguien ha visto el HDMI?', 'sepia(.6)', '35% 30%'],
+    ['JURADO', 'Vota muy fuerte a los dibujos', 'saturate(2.2)', '50% 30%'],
+    ['COORDINADOR', 'Sí se ha leído el libro', 'sepia(.3) contrast(1.1)', '65% 30%'],
+    ['COORDINADOR', 'No se habla durante la peli', 'grayscale(1) brightness(.75)', '50% 30%']
+  ];
+  const grid = document.createElement('div'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  grid.className = 'acr-grid';
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+  const cards = [...lista.querySelectorAll('.tray-fila')].map((f, i) => {
+    const [rol, humor, filtro, pos] = extra[i] || ['ACREDITADO', '', 'none', '50% 30%'];
+    const c = el('div', 'acr'), giro = el('div', 'acr-giro'), a = el('div', 'acr-cara'), b = el('div', 'acr-cara acr-dorso');
+    const foto = el('img', 'acr-foto'); foto.src = 'foto.jpg'; foto.alt = ''; foto.draggable = false; foto.style.filter = filtro; foto.style.objectPosition = pos;
+    const titulo = f.querySelector('.obra-tit').textContent, ver = el('button', 'acr-btn', 'Girar'), volver = el('button', 'acr-btn', 'Volver');
+    ver.type = volver.type = 'button';
+    a.append(foto, el('div', 'acr-rol', rol), el('div', 'acr-nombre', titulo), el('div', 'acr-dato', f.querySelector('.obra-meta').textContent.trim()), el('div', 'acr-humor', humor), ver);
+    b.append(el('p', '', f.querySelector('.obra-desc').textContent));
+    if (f.href) { const l = el('a', '', 'Ver certificado'); l.href = f.href; l.target = '_blank'; l.rel = 'noopener noreferrer'; b.append(l); }
+    b.append(volver); b.inert = true;
+    giro.append(a, b); c.append(giro); grid.append(c);
+    return { c, a, b, ver, volver, ang: 0, vel: 0, drag: false };
+  });
+  lista.replaceWith(grid);
+  const hint = el('div', 'sec-hint', 'Agárralas y dales un meneo. Tócalas para ver el dorso.');
+  grid.before(hint);
+
+  let raf = 0;
+  const pinta = k => k.c.style.transform = 'rotate(' + k.ang + 'rad)';
+  const arranca = () => { if (!raf && !quieto) raf = requestAnimationFrame(paso); };
+  function paso() {
+    cards.forEach(k => { if (!k.drag) { k.vel = (k.vel - Math.sin(k.ang) * .006) * .985; k.ang += k.vel; } });
+    // choques entre vecinas de la misma fila
+    for (let i = 0; i < cards.length - 1; i++) {
+      const p = cards[i], q = cards[i + 1];
+      if (p.c.offsetTop !== q.c.offsetTop) continue;
+      const hueco = q.c.offsetLeft - p.c.offsetLeft - p.c.offsetWidth;
+      const h = p.c.offsetHeight * .65;
+      // rotación positiva = la tarjeta se va hacia la izquierda
+      if ((Math.sin(p.ang) - Math.sin(q.ang)) * h > hueco) continue;
+      if (q.ang - p.ang > 0 && (q.ang - p.ang) * h > hueco && q.vel > p.vel) {
+        const v = p.vel; p.vel = q.vel * .85; q.vel = v * .85;
+      }
+    }
+    let vivo = false;
+    cards.forEach(k => { pinta(k); if (k.drag || Math.abs(k.vel) > .0004 || Math.abs(k.ang) > .002) vivo = true; else { k.ang = k.vel = 0; k.c.style.transform = ''; } });
+    raf = vivo ? requestAnimationFrame(paso) : 0;
+  }
+  function voltea(k, foco) {
+    const v = k.c.classList.toggle('vuelta'); k.a.inert = v; k.b.inert = !v;
+    if (foco) (v ? k.volver : k.ver).focus({ preventScroll: true });
+  }
+  cards.forEach(k => {
+    let ini = null, movido = false, desfase = 0;
+    const angulo = e => { const r = grid.getBoundingClientRect(); return Math.atan2(r.left + k.c.offsetLeft - grid.offsetLeft - grid.scrollLeft + k.c.offsetWidth / 2 - e.clientX, Math.max(40, e.clientY - (r.top + k.c.offsetTop - grid.offsetTop))); };
+    k.c.addEventListener('pointerdown', e => { if (e.button || e.target.closest('a,button')) return; ini = e.clientX; movido = false; desfase = angulo(e) - k.ang; });
+    k.c.addEventListener('pointermove', e => {
+      if (ini === null) return;
+      if (!movido) { if (Math.abs(e.clientX - ini) < 6) return; movido = true; k.drag = true; k.c.setPointerCapture(e.pointerId); }
+      const n = Math.max(-.8, Math.min(.8, angulo(e) - desfase));
+      k.vel = Math.max(-.09, Math.min(.09, n - k.ang)); k.ang = n; pinta(k); arranca();
+    });
+    k.c.addEventListener('pointerup', () => { if (ini !== null && !movido) { voltea(k); k.vel += .012; arranca(); } ini = null; k.drag = false; });
+    k.c.addEventListener('pointercancel', () => { ini = null; k.drag = false; });
+    k.ver.onclick = k.volver.onclick = () => voltea(k, true);
+  });
+  // un primer meneo cuando aparecen, para que se vea que se mueven
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { cards.forEach((k, i) => k.vel = i % 2 ? .012 : .018); arranca(); o.disconnect(); } }, { threshold: .3 }).observe(grid);
 })();
 </script>
 </body>
