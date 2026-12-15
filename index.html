@@ -172,19 +172,107 @@ nav {
 .nav-links a:hover,
 .nav-links a[aria-current="page"] { color: var(--acento); }
 
+/* Hero con vídeo */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 6rem clamp(1.5rem,5vw,5rem) 6.5rem;
+  overflow: hidden;
+  background: var(--fondo-nav);
+  border-bottom: 1px solid var(--linea);
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at center, rgba(23,26,50,.35) 0%, rgba(17,20,41,.78) 100%),
+    linear-gradient(to bottom, rgba(17,20,41,.55) 0%, rgba(17,20,41,.15) 40%, rgba(23,26,50,.92) 100%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .05;
+  background-image: radial-gradient(rgba(238,233,223,.8) .5px, transparent .7px);
+  background-size: 6px 6px;
+  mix-blend-mode: screen;
+}
+.hero .marc-identidad {
+  flex-direction: column;
+  gap: 1.6rem;
+  width: 100%;
+  text-align: center;
+}
+.hero .marc-logo-wrap { width: clamp(9rem,18vw,13rem); }
+.hero .marc-logo { height: clamp(7rem,15vw,11rem); filter: drop-shadow(0 2px 18px rgba(17,20,41,.55)); }
+.hero .marc-identidad-texto { align-items: center; gap: .9rem; }
+.hero .marc-nombre {
+  font-size: clamp(2.8rem,8vw,5.6rem);
+  text-shadow: 0 2px 24px rgba(17,20,41,.6);
+}
+.hero .marc-subtitulo { font-size: clamp(.72rem,1.4vw,.9rem); letter-spacing: .26em; text-shadow: 0 1px 12px rgba(17,20,41,.7); }
+.hero .marc-datos { align-items: center; }
+.hero .marc-mail { font-size: .8rem; }
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.8rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  font-family: var(--inter);
+  font-size: .66rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--sub);
+  text-decoration: none;
+  transition: color .2s;
+}
+.hero-scroll:hover { color: var(--acento); }
+.hero-scroll::after {
+  content: '';
+  width: 1px;
+  height: 2.4rem;
+  background: linear-gradient(to bottom, var(--acento), transparent);
+  animation: hero-caer 2s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes hero-caer {
+  0% { transform: scaleY(0); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
 /* Contenido y cabecera */
 .contenido {
   width: 100%;
   max-width: none;
   margin: 0 auto;
-  padding: 7rem clamp(1.5rem,5vw,5rem) 5rem;
+  padding: 4.5rem clamp(1.5rem,5vw,5rem) 5rem;
 }
 .sobre-grid {
   display: grid;
   grid-template-columns: 190px minmax(0,1fr);
-  grid-template-areas:
-    'identidad identidad'
-    'foto texto';
+  grid-template-areas: 'foto texto';
   column-gap: 2.4rem;
   row-gap: 1.35rem;
   align-items: start;
@@ -726,10 +814,14 @@ footer {
   nav { padding: .85rem 1.1rem; }
   .nav-links { gap: .75rem 1rem; }
   .nav-links a { font-size: .63rem; letter-spacing: .1em; }
-  .contenido { padding: 5.8rem 1.25rem 3rem; }
+  .contenido { padding: 3.2rem 1.25rem 3rem; }
+  .hero { padding: 5.5rem 1.25rem 6rem; }
+  .hero .marc-identidad { gap: 1.2rem; }
+  .hero .marc-subtitulo { letter-spacing: .18em; }
+  .hero .marc-mail { font-size: .7rem; }
   .sobre-grid {
     grid-template-columns: minmax(0,1fr);
-    grid-template-areas: 'identidad' 'foto' 'texto';
+    grid-template-areas: 'foto' 'texto';
     justify-items: center;
     row-gap: 1.15rem;
   }
@@ -880,22 +972,28 @@ body { overflow-x: clip; }
   </ul>
 </nav>
 
+<header class="hero" id="inicio">
+  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+    <source src="hero.mp4" type="video/mp4">
+  </video>
+  <div class="marc-identidad">
+    <div class="marc-logo-wrap">
+      <img src="logomarcblanco.png" alt="Logo Marc Jaén" class="marc-logo">
+    </div>
+    <div class="marc-identidad-texto">
+      <h1 class="marc-nombre">Marc Jaén</h1>
+      <p class="marc-subtitulo">Periodista cultural</p>
+      <div class="marc-datos">
+        <a href="mailto:marcjaen@marcjaen.es" class="marc-mail">marcjaen@marcjaen.es</a>
+      </div>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#sobre-mi">Desliza</a>
+</header>
+
 <main class="contenido">
 
   <div class="sobre-grid" id="sobre-mi">
-    <div class="marc-identidad">
-      <div class="marc-logo-wrap">
-        <img src="logomarcblanco.png" alt="Logo Marc Jaén" class="marc-logo">
-      </div>
-      <div class="marc-identidad-texto">
-        <h1 class="marc-nombre">Marc Jaén</h1>
-        <p class="marc-subtitulo">Periodista cultural</p>
-        <div class="marc-datos">
-          <a href="mailto:marcjaen@marcjaen.es" class="marc-mail">marcjaen@marcjaen.es</a>
-        </div>
-      </div>
-    </div>
-
     <div class="sobre-foto">
       <img src="foto.jpg" alt="Marc Jaén Domínguez, periodista cultural" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
       <div class="foto-placeholder" style="display:none">.</div>
@@ -1326,6 +1424,20 @@ function toggleCat(header) {
   });
   // un primer meneo cuando aparecen, para que se vea que se mueven
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { cards.forEach((k, i) => k.vel = i % 2 ? .012 : .018); arranca(); o.disconnect(); } }, { threshold: .3 }).observe(grid);
+})();
+</script>
+<script>
+(function () {
+  const v = document.getElementById('heroVideo');
+  if (!v) return;
+  v.muted = true; v.defaultMuted = true;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  play();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : v.pause()), { threshold: 0 }).observe(v);
+  }
 })();
 </script>
 </body>
