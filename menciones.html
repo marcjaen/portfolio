@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,7 +35,7 @@
   --inter: 'Inter', sans-serif;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body {
   position: relative;
   isolation: isolate;
@@ -267,12 +269,34 @@ body { display: flex; flex-direction: column; }
   footer > div { flex-direction: column; align-items: flex-end; gap: .6rem !important; }
   .footer-contacto { padding: .55rem .65rem; font-size: .58rem; letter-spacing: .1em; white-space: nowrap; }
 }
+@media (max-width: 390px) {
+  nav { padding: .75rem .8rem; }
+  .nav-links { gap: .55rem .75rem; }
+  .nav-links a { font-size: .58rem; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+/* Logo, nombre y profesión: solo en ordenador */
+.nav-marca { display: none; }
+@media (min-width: 769px) {
+  nav { min-height: 51px; padding-top: .5rem; padding-bottom: .5rem; }
+  .nav-marca { display: flex; align-items: center; gap: .7rem; margin-right: auto; text-decoration: none; white-space: nowrap; }
+  .nav-marca img { width: 34px; height: 34px; object-fit: contain; }
+  .nav-marca span span { display: block; }
+  .nav-nombre { color: var(--tinta); font: 700 1rem/1.1 var(--courier); letter-spacing: -.04em; }
+  .nav-profesion { color: var(--acento2); font: .55rem/1.3 var(--inter); letter-spacing: .16em; text-transform: uppercase; }
+}
 </style>
 </head>
 <body>
 
 <nav>
+  <a class="nav-marca" href="index.html">
+    <img src="logomarcblanco.png" alt="" width="34" height="34">
+    <span>
+      <span class="nav-nombre">Marc Jaén</span>
+      <span class="nav-profesion">Periodista cultural</span>
+    </span>
+  </a>
   <ul class="nav-links">
     <li><a href="index.html#sobre-mi">Sobre mí</a></li>
     <li><a href="index.html#obras">Obra</a></li>
