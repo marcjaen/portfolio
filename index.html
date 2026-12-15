@@ -1385,13 +1385,36 @@ function toggleCat(header) {
     ['COORDINADOR', 'logo-biblioclub.png'],
     ['COORDINADOR', 'logo-cineclub.png']
   ];
+  // recorta los márgenes transparentes y da a todos los logos una superficie parecida
+  function igualaLogo(img) {
+    if (!img.dataset.recortado) {
+      img.dataset.recortado = 1;
+      try {
+        const e = Math.min(1, 600 / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas'), w = c.width = Math.round(img.naturalWidth * e), h = c.height = Math.round(img.naturalHeight * e);
+        const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+        const d = x.getImageData(0, 0, w, h).data;
+        let l = w, t = h, r = -1, b = -1;
+        for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (d[(j * w + i) * 4 + 3] > 20) { l = Math.min(l, i); r = Math.max(r, i); t = Math.min(t, j); b = Math.max(b, j); }
+        if (r >= 0 && (r - l + 1 < w || b - t + 1 < h)) {
+          const o = document.createElement('canvas'); o.width = r - l + 1; o.height = b - t + 1;
+          o.getContext('2d').drawImage(c, l, t, o.width, o.height, 0, 0, o.width, o.height);
+          img.src = o.toDataURL(); return;
+        }
+      } catch (err) { /* abriendo el archivo en local el navegador no deja leer la imagen */ }
+    }
+    const p = img.naturalWidth / img.naturalHeight || 1;
+    let an = Math.sqrt(2400 * p), al = an / p;
+    const k = Math.min(1, 82 / an, 58 / al); an *= k; al *= k;
+    img.style.width = an + 'cqw'; img.style.height = al + 'cqw'; img.style.margin = (60 - al) / 2 + 'cqw 0';
+  }
   const grid = document.createElement('div'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   grid.className = 'acr-grid';
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
   const cards = [...lista.querySelectorAll('.tray-fila')].map((f, i) => {
     const [rol, logo] = extra[i] || ['ACREDITADO', ''];
     const c = el('div', 'acr'), giro = el('div', 'acr-giro'), a = el('div', 'acr-cara'), b = el('div', 'acr-cara acr-dorso');
-    const foto = el('img', 'acr-logo'); foto.alt = ''; foto.draggable = false; foto.onerror = () => foto.style.visibility = 'hidden'; foto.src = logo;
+    const foto = el('img', 'acr-logo'); foto.alt = ''; foto.draggable = false; foto.onerror = () => foto.style.visibility = 'hidden'; foto.onload = () => igualaLogo(foto); foto.src = logo;
     const titulo = f.querySelector('.obra-tit').textContent, ver = el('button', 'acr-btn', 'Girar'), volver = el('button', 'acr-btn', 'Volver');
     ver.type = volver.type = 'button';
     a.append(foto, el('div', 'acr-rol', rol), el('div', 'acr-nombre', titulo), el('div', 'acr-dato', f.querySelector('.obra-meta').textContent.trim()), ver);
