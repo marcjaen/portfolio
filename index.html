@@ -131,7 +131,7 @@ body::after {
   border: 0;
 }
 
-a:focus-visible, button:focus-visible, input:focus-visible {
+a:focus-visible, button:focus-visible {
   outline: 2px solid var(--acento);
   outline-offset: 3px;
 }
@@ -185,7 +185,6 @@ nav {
   grid-template-areas:
     'identidad identidad'
     'foto texto'
-    'tono tono';
   column-gap: 2.4rem;
   row-gap: 1.35rem;
   align-items: start;
@@ -343,56 +342,6 @@ nav {
   line-height: 1.8;
   letter-spacing: 0;
   transition: opacity .2s;
-}
-
-/* Control de tono */
-.tono-control {
-  grid-area: tono;
-  width: 100%;
-  min-width: 0;
-  padding: 1rem 1.2rem .95rem;
-  border-top: 1px solid var(--linea);
-  border-bottom: 1px solid var(--linea);
-  background: rgba(238,233,223,.025);
-}
-.tono-label-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: .7rem;
-  color: var(--gris);
-  font-family: var(--inter);
-  font-size: .62rem;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-}
-input[type=range].slider {
-  width: 100%;
-  height: 1px;
-  appearance: none;
-  border: 0;
-  border-radius: 0;
-  outline: none;
-  background: rgba(238,233,223,.22);
-  cursor: pointer;
-}
-input[type=range].slider::-webkit-slider-thumb {
-  width: 13px;
-  height: 13px;
-  appearance: none;
-  border: 2px solid var(--fondo);
-  border-radius: 50%;
-  background: var(--acento);
-  box-shadow: 0 0 0 1px var(--acento);
-  cursor: pointer;
-}
-input[type=range].slider::-moz-range-thumb {
-  width: 11px;
-  height: 11px;
-  border: 2px solid var(--fondo);
-  border-radius: 50%;
-  background: var(--acento);
-  box-shadow: 0 0 0 1px var(--acento);
-  cursor: pointer;
 }
 
 /* Destacado: notas */
@@ -780,7 +729,7 @@ footer {
   .contenido { padding: 5.8rem 1.25rem 3rem; }
   .sobre-grid {
     grid-template-columns: minmax(0,1fr);
-    grid-template-areas: 'identidad' 'foto' 'texto' 'tono';
+    grid-template-areas: 'identidad' 'foto' 'texto';
     justify-items: center;
     row-gap: 1.15rem;
   }
@@ -807,7 +756,6 @@ footer {
   }
   .sobre-texto { width: 100%; max-width: none; text-align: left; }
   .sobre-bio { font-size: .94rem; line-height: 1.72; }
-  .tono-control { padding: .9rem 1rem; }
   .destacados { margin-bottom: 3.5rem; }
   .destacado { gap: 1rem; }
   .destacado img { flex-basis: 82px; width: 82px; height: 82px; }
@@ -955,12 +903,6 @@ body { overflow-x: clip; }
 
     <div class="sobre-texto">
       <div class="sobre-bio" id="bioTexto">Marc Jaén nació en 2005 y reside en Valencia. Escribe ficción, ensayo, periodismo y guion, con especial interés en la cultura pop en todas sus formas. Es redactor en la revista 35mm y ha publicado en El País (sección de Opinión), El Salto, Indyrock, Letralia, Revista Icónica y Som Gandia. También ha participado en varios cortometrajes como guionista y ayudante de dirección.</div>
-    </div>
-
-    <div class="tono-control">
-      <label for="tonoSlider" class="sr-only">Ajustar el tono de la biografía, de minimalista a maximalista</label>
-      <div class="tono-label-row"><span>Minimalista</span><span>Maximalista</span></div>
-      <input type="range" class="slider" id="tonoSlider" min="0" max="6" step="1" value="3">
     </div>
   </div>
 
@@ -1199,31 +1141,6 @@ body { overflow-x: clip; }
 </div>
 
 <script>
-const bios = [
-  "Escribe.",
-  "Escribe ficción, ensayo y periodismo.",
-  "Escribe ficción, ensayo, periodismo y guion. Le interesa la cultura pop en todas sus formas. Es redactor en la revista 35mm y suele consumir cine, música y literatura como parte de su día a día.",
-  "Marc Jaén nació en 2005 y reside en Valencia. Escribe ficción, ensayo, periodismo y guion, con especial interés en la cultura pop en todas sus formas. Es redactor en la revista 35mm y ha publicado en El País (sección de Opinión), El Salto, Indyrock, Letralia, Revista Icónica y Som Gandia. También ha participado en varios cortometrajes como guionista y ayudante de dirección.",
-  "Marc Jaén nació en 2005 y reside en Valencia. Escribe ficción, ensayo, periodismo y guion desde un ángulo que combina criterio técnico musical (formación de conservatorio) con una lectura social de la cultura pop. Es redactor en la revista 35mm y ha publicado en El País (sección de Opinión), El Salto, Indyrock, Letralia, Revista Icónica y Som Gandia. También ha participado en varios cortometrajes como guionista y ayudante de dirección, ha formado parte del jurado de Cinema Jove y coordina el Biblioclub y el Cineclub de la Universitat Politècnica de València.",
-  "Marc Jaén nació en 2005 y reside en Valencia. Escribe ficción, ensayo, periodismo y guion desde un ángulo que combina criterio técnico musical (formación de conservatorio) con una lectura social de la cultura pop. Le interesan el cine, la literatura y la música cuando sirven para entender algo sobre las personas, y sobre todo cuando la cultura pop les da una identidad mayor. Actualmente es redactor en la revista 35mm y ha publicado en El País (sección de Opinión), El Salto, Indyrock, Letralia, Revista Icónica y Som Gandia. Ha participado en varios cortometrajes, ha formado parte del jurado de Cinema Jove y coordina el Biblioclub y el Cineclub de la Universitat Politècnica de València.",
-  "Marc Jaén nació en 2005 y reside en Valencia. Escribe ficción, ensayo, periodismo y guion desde un ángulo que combina criterio técnico musical (formación de conservatorio) con una lectura social de la cultura pop. Le interesan el cine, la literatura y la música cuando dejan de ser un tema y se convierten en una excusa para hablar de la identidad y de lo que la cultura pop revela sobre las personas. Actualmente es redactor en la revista 35mm y ha publicado en El País (sección de Opinión), El Salto, Indyrock, Letralia, Revista Icónica y Som Gandia. Ha trabajado en varios cortometrajes, ha formado parte del jurado de Cinema Jove y coordina el Biblioclub y el Cineclub de la Universitat Politècnica de València."
-];
-
-const slider = document.getElementById('tonoSlider');
-const bio = document.getElementById('bioTexto');
-let bioTimer = null;
-
-function update(v) {
-  bio.style.opacity = '0';
-  clearTimeout(bioTimer);
-  bioTimer = setTimeout(() => {
-    bio.textContent = bios[v];
-    bio.style.opacity = '1';
-  }, 180);
-}
-slider.addEventListener('input', e => update(parseInt(e.target.value, 10)));
-update(3);
-
 // Acordeón: altura calculada según el contenido real.
 function toggleCat(header) {
   const card = header.closest('.cat-card');
