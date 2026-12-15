@@ -914,7 +914,8 @@ footer {
 }
 
 /* Acreditaciones */
-.acr-grid { display: flex; gap: .6rem; overflow-x: auto !important; padding: 0 1rem 1rem; margin: 0 -1rem; overflow: hidden; }
+.acr-grid { display: flex; gap: .6rem;  padding: 0 1rem 1rem; margin: 0 -1rem; }
+body { overflow-x: clip; }
 .acr { flex: 1 0 0; min-width: 100px; container-type: inline-size; position: relative; padding-top: 56px; transform-origin: 50% 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
 .acr:active { cursor: grabbing; }
 .acr::before { content: ""; position: absolute; top: 0; left: 50%; width: 46px; height: 62px; transform: translateX(-50%); background: var(--acento); clip-path: polygon(0 0,18% 0,50% 82%,82% 0,100% 0,58% 100%,42% 100%); }
@@ -923,15 +924,15 @@ footer {
 .acr-cara { min-width: 0; overflow-wrap: anywhere; grid-area: 1/1; display: flex; flex-direction: column; align-items: center; gap: .45rem; padding: 1.5rem 6cqw .9rem; border-radius: 10px; background: var(--tinta); color: #1b1e3a; text-align: center; font-family: var(--courier); backface-visibility: hidden; -webkit-backface-visibility: hidden; position: relative; }
 .acr-cara::before { content: ""; position: absolute; top: .55rem; width: 34px; height: 7px; border-radius: 4px; background: var(--fondo); }
 .acr-dorso { transform: rotateY(180deg); justify-content: center; }
-.acr-foto { width: 60cqw; height: 72cqw; object-fit: cover; pointer-events: none; }
+.acr-logo { width: 80cqw; height: 60cqw; object-fit: contain; pointer-events: none; }
 .acr-rol { align-self: stretch; background: #1b1e3a; color: var(--tinta); font-weight: 700; font-size: min(10.5cqw,1.05rem); padding: .25rem 0; white-space: nowrap; }
 .acr-nombre { font-weight: 700; font-size: clamp(.68rem,8cqw,.85rem); line-height: 1.3; }
-.acr-dato, .acr-humor { font-family: var(--inter); font-size: .65rem; line-height: 1.5; }
-.acr-humor { margin-top: auto; }
+.acr-dato { font-family: var(--inter); font-size: .65rem; line-height: 1.5; }
+.acr-cara .acr-btn { margin-top: auto; }
 .acr-dorso p { margin: 0; font-size: clamp(.64rem,7.5cqw,.8rem); line-height: 1.5; }
 .acr-dorso a { color: inherit; font-weight: 700; font-size: .8rem; }
 .acr-btn { font: inherit; font-family: var(--inter); font-size: .65rem; background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; padding: .3rem; }
-@media (max-width: 760px) { .acr { min-width: 135px; touch-action: auto; } }
+@media (max-width: 760px) { .acr-grid { overflow-x: auto; scrollbar-width: none; } .acr-grid::-webkit-scrollbar { display: none; } .acr { min-width: 135px; touch-action: auto; } }
 @media (prefers-reduced-motion: reduce) { .acr-giro { transition: none; } }
 </style>
 </head>
@@ -1375,25 +1376,25 @@ function toggleCat(header) {
 (function () {
   const lista = document.querySelector('.tray-lista');
   if (!lista) return;
-  // [cargo, comentario, filtro de la foto, encuadre]
+  // [cargo, archivo del logo]
   const extra = [
-    ['JURADO', 'Cara de haber visto 40 cortos', 'grayscale(1) contrast(1.4)', '50% 20%'],
-    ['VOLUNTARIO', 'Sobrevive a base de café', 'saturate(.35) brightness(.9)', '50% 40%'],
-    ['AYUDANTE', '¿Alguien ha visto el HDMI?', 'sepia(.6)', '35% 30%'],
-    ['JURADO', 'Vota muy fuerte a los dibujos', 'saturate(2.2)', '50% 30%'],
-    ['COORDINADOR', 'Sí se ha leído el libro', 'sepia(.3) contrast(1.1)', '65% 30%'],
-    ['COORDINADOR', 'No se habla durante la peli', 'grayscale(1) brightness(.75)', '50% 30%']
+    ['JURADO', 'logo-cinema-jove.png'],
+    ['VOLUNTARIO', 'logo-doclisboa.png'],
+    ['AYUDANTE', 'logo-sep.png'],
+    ['JURADO', 'logo-cortoons.png'],
+    ['COORDINADOR', 'logo-biblioclub.png'],
+    ['COORDINADOR', 'logo-cineclub.png']
   ];
   const grid = document.createElement('div'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   grid.className = 'acr-grid';
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
   const cards = [...lista.querySelectorAll('.tray-fila')].map((f, i) => {
-    const [rol, humor, filtro, pos] = extra[i] || ['ACREDITADO', '', 'none', '50% 30%'];
+    const [rol, logo] = extra[i] || ['ACREDITADO', ''];
     const c = el('div', 'acr'), giro = el('div', 'acr-giro'), a = el('div', 'acr-cara'), b = el('div', 'acr-cara acr-dorso');
-    const foto = el('img', 'acr-foto'); foto.src = 'foto.jpg'; foto.alt = ''; foto.draggable = false; foto.style.filter = filtro; foto.style.objectPosition = pos;
+    const foto = el('img', 'acr-logo'); foto.alt = ''; foto.draggable = false; foto.onerror = () => foto.style.visibility = 'hidden'; foto.src = logo;
     const titulo = f.querySelector('.obra-tit').textContent, ver = el('button', 'acr-btn', 'Girar'), volver = el('button', 'acr-btn', 'Volver');
     ver.type = volver.type = 'button';
-    a.append(foto, el('div', 'acr-rol', rol), el('div', 'acr-nombre', titulo), el('div', 'acr-dato', f.querySelector('.obra-meta').textContent.trim()), el('div', 'acr-humor', humor), ver);
+    a.append(foto, el('div', 'acr-rol', rol), el('div', 'acr-nombre', titulo), el('div', 'acr-dato', f.querySelector('.obra-meta').textContent.trim()), ver);
     b.append(el('p', '', f.querySelector('.obra-desc').textContent));
     if (f.href) { const l = el('a', '', 'Ver certificado'); l.href = f.href; l.target = '_blank'; l.rel = 'noopener noreferrer'; b.append(l); }
     b.append(volver); b.inert = true;
@@ -1436,7 +1437,7 @@ function toggleCat(header) {
     k.c.addEventListener('pointermove', e => {
       if (ini === null) return;
       if (!movido) { if (Math.abs(e.clientX - ini) < 6) return; movido = true; k.drag = true; k.c.setPointerCapture(e.pointerId); }
-      const n = Math.max(-.8, Math.min(.8, angulo(e) - desfase));
+      const n = Math.max(-.45, Math.min(.45, angulo(e) - desfase));
       k.vel = Math.max(-.09, Math.min(.09, n - k.ang)); k.ang = n; pinta(k); arranca();
     });
     k.c.addEventListener('pointerup', () => { if (ini !== null && !movido) { voltea(k); k.vel += .012; arranca(); } ini = null; k.drag = false; });
